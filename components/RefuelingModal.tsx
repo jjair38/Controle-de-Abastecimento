@@ -308,23 +308,23 @@ function RefuelingModalForm({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="refueling-modal-title"
     >
-      <div className="w-full max-w-xl bg-[#12161F] border border-[#232A3B] rounded-2xl shadow-2xl overflow-hidden my-auto">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#232A3B]">
+      <div className="w-full max-w-xl bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden my-auto">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
           <div className="min-w-0">
             <h2
               id="refueling-modal-title"
-              className="font-display text-lg font-semibold text-[#F1F5F9]"
+              className="font-display text-lg font-semibold text-slate-900"
             >
               {editingRefueling
                 ? 'Editar abastecimento'
                 : 'Registrar abastecimento'}
             </h2>
-            <p className="text-xs text-[#94A3B8] mt-0.5 truncate">
+            <p className="text-xs text-slate-500 mt-0.5 truncate">
               {vehicle.brand} {vehicle.name} · {vehicle.year}
               {odometerContext.prevRecord
                 ? ` · KM anterior: ${formatKm(odometerContext.prevRecord.odometerKm)}`
@@ -334,7 +334,7 @@ function RefuelingModalForm({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-lg text-[#94A3B8] hover:text-white hover:bg-[#1B2130] transition-colors shrink-0"
+            className="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors shrink-0"
             aria-label="Fechar janela"
           >
             <X className="w-5 h-5" />
@@ -343,27 +343,27 @@ function RefuelingModalForm({
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {error && (
-            <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-sm text-red-300">
+            <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-sm text-red-700">
               {error}
             </div>
           )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+              <label className="block text-xs font-medium text-slate-600 mb-1.5">
                 Data do abastecimento *
               </label>
               <input
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full h-11 px-3.5 rounded-lg bg-[#0B0D12] border border-[#232A3B] text-sm text-[#F1F5F9] font-mono tabular-nums focus:outline-none focus:border-[#3B82F6]"
+                className="w-full h-11 px-3.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 font-mono tabular-nums focus:outline-none focus:border-blue-600"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+              <label className="block text-xs font-medium text-slate-600 mb-1.5">
                 Quilometragem atual (KM) *
               </label>
               <input
@@ -378,7 +378,7 @@ function RefuelingModalForm({
                     ? `Mínimo ${odometerContext.prevRecord.odometerKm}`
                     : 'Ex: 50000'
                 }
-                className="w-full h-11 px-3.5 rounded-lg bg-[#0B0D12] border border-[#232A3B] text-sm text-[#F1F5F9] font-mono tabular-nums placeholder-[#64748B] focus:outline-none focus:border-[#3B82F6]"
+                className="w-full h-11 px-3.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 font-mono tabular-nums placeholder-slate-400 focus:outline-none focus:border-blue-600"
                 required
               />
             </div>
@@ -386,11 +386,11 @@ function RefuelingModalForm({
 
           <div className="pt-1">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span className="text-xs font-medium text-[#94A3B8] flex items-center gap-1.5">
-                <Calculator className="w-3.5 h-3.5 text-[#3B82F6]" />
+              <span className="text-xs font-medium text-slate-600 flex items-center gap-1.5">
+                <Calculator className="w-3.5 h-3.5 text-blue-600" />
                 Cálculo automático
               </span>
-              <div className="flex items-center gap-1 p-0.5 bg-[#0B0D12] border border-[#232A3B] rounded-lg">
+              <div className="flex items-center gap-1 p-0.5 bg-slate-100 border border-slate-200 rounded-xl">
                 {(
                   [
                     { id: 'price', label: 'Preço/L' },
@@ -402,10 +402,10 @@ function RefuelingModalForm({
                     key={mode.id}
                     type="button"
                     onClick={() => setCalcTarget(mode.id)}
-                    className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                    className={`px-2.5 py-1 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                       calcTarget === mode.id
-                        ? 'bg-[#2563EB] text-white'
-                        : 'text-[#94A3B8] hover:text-white'
+                        ? 'bg-blue-600 text-white'
+                        : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
                     {mode.label}
@@ -416,7 +416,7 @@ function RefuelingModalForm({
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+                <label className="block text-xs font-medium text-slate-600 mb-1.5">
                   Valor total (R$) {calcTarget === 'total' ? '(auto)' : '*'}
                 </label>
                 <input
@@ -427,17 +427,17 @@ function RefuelingModalForm({
                   onChange={(e) => handleTotalChange(e.target.value)}
                   readOnly={calcTarget === 'total'}
                   placeholder="220.00"
-                  className={`w-full h-11 px-3.5 rounded-lg border text-sm font-mono tabular-nums focus:outline-none ${
+                  className={`w-full h-11 px-3.5 rounded-xl border text-sm font-mono tabular-nums focus:outline-none ${
                     calcTarget === 'total'
-                      ? 'bg-[#171C28] border-[#2563EB]/40 text-[#38BDF8]'
-                      : 'bg-[#0B0D12] border-[#232A3B] text-[#F1F5F9] focus:border-[#3B82F6]'
+                      ? 'bg-blue-50 border-blue-200 text-blue-700 font-semibold'
+                      : 'bg-white border-slate-200 text-slate-900 focus:border-blue-600'
                   }`}
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+                <label className="block text-xs font-medium text-slate-600 mb-1.5">
                   Litros (L) {calcTarget === 'liters' ? '(auto)' : '*'}
                 </label>
                 <input
@@ -448,17 +448,17 @@ function RefuelingModalForm({
                   onChange={(e) => handleLitersChange(e.target.value)}
                   readOnly={calcTarget === 'liters'}
                   placeholder="38.00"
-                  className={`w-full h-11 px-3.5 rounded-lg border text-sm font-mono tabular-nums focus:outline-none ${
+                  className={`w-full h-11 px-3.5 rounded-xl border text-sm font-mono tabular-nums focus:outline-none ${
                     calcTarget === 'liters'
-                      ? 'bg-[#171C28] border-[#2563EB]/40 text-[#38BDF8]'
-                      : 'bg-[#0B0D12] border-[#232A3B] text-[#F1F5F9] focus:border-[#3B82F6]'
+                      ? 'bg-blue-50 border-blue-200 text-blue-700 font-semibold'
+                      : 'bg-white border-slate-200 text-slate-900 focus:border-blue-600'
                   }`}
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+                <label className="block text-xs font-medium text-slate-600 mb-1.5">
                   Preço / Litro (R$) {calcTarget === 'price' ? '(auto)' : '*'}
                 </label>
                 <input
@@ -469,10 +469,10 @@ function RefuelingModalForm({
                   onChange={(e) => handlePriceChange(e.target.value)}
                   readOnly={calcTarget === 'price'}
                   placeholder="5.789"
-                  className={`w-full h-11 px-3.5 rounded-lg border text-sm font-mono tabular-nums focus:outline-none ${
+                  className={`w-full h-11 px-3.5 rounded-xl border text-sm font-mono tabular-nums focus:outline-none ${
                     calcTarget === 'price'
-                      ? 'bg-[#171C28] border-[#2563EB]/40 text-[#38BDF8]'
-                      : 'bg-[#0B0D12] border-[#232A3B] text-[#F1F5F9] focus:border-[#3B82F6]'
+                      ? 'bg-blue-50 border-blue-200 text-blue-700 font-semibold'
+                      : 'bg-white border-slate-200 text-slate-900 focus:border-blue-600'
                   }`}
                   required
                 />
@@ -482,13 +482,13 @@ function RefuelingModalForm({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+              <label className="block text-xs font-medium text-slate-600 mb-1.5">
                 Tipo de combustível *
               </label>
               <select
                 value={fuelType}
                 onChange={(e) => setFuelType(e.target.value as FuelType)}
-                className="w-full h-11 px-3.5 rounded-lg bg-[#0B0D12] border border-[#232A3B] text-sm text-[#F1F5F9] focus:outline-none focus:border-[#3B82F6]"
+                className="w-full h-11 px-3.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-blue-600"
               >
                 {FUEL_OPTIONS.map((f) => (
                   <option key={f} value={f}>
@@ -499,7 +499,7 @@ function RefuelingModalForm({
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+              <label className="block text-xs font-medium text-slate-600 mb-1.5">
                 Nome do posto — opcional
               </label>
               <input
@@ -508,18 +508,18 @@ function RefuelingModalForm({
                 value={station}
                 onChange={(e) => setStation(e.target.value)}
                 placeholder="Ex: Shell Select Paulista"
-                className="w-full h-11 px-3.5 rounded-lg bg-[#0B0D12] border border-[#232A3B] text-sm text-[#F1F5F9] placeholder-[#64748B] focus:outline-none focus:border-[#3B82F6]"
+                className="w-full h-11 px-3.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600"
               />
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-[#0B0D12] border border-[#232A3B] space-y-2">
+          <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
             <label className="flex items-center justify-between gap-3 cursor-pointer">
               <div>
-                <span className="text-sm font-medium text-[#F1F5F9] block">
+                <span className="text-sm font-medium text-slate-900 block">
                   Tanque completado até a trava
                 </span>
-                <span className="text-xs text-[#94A3B8]">
+                <span className="text-xs text-slate-500">
                   Recomendado para cálculo exato de consumo em km/l.
                 </span>
               </div>
@@ -527,13 +527,13 @@ function RefuelingModalForm({
                 type="checkbox"
                 checked={fullTank}
                 onChange={(e) => setFullTank(e.target.checked)}
-                className="w-5 h-5 accent-[#2563EB] rounded cursor-pointer shrink-0"
+                className="w-5 h-5 accent-blue-600 rounded cursor-pointer shrink-0"
               />
             </label>
 
             {!fullTank && (
-              <div className="flex items-start gap-2 pt-2 border-t border-[#1E2534] text-xs text-amber-300">
-                <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-400" />
+              <div className="flex items-start gap-2 pt-2 border-t border-slate-200 text-xs text-amber-700">
+                <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" />
                 <span>
                   Abastecimento parcial: o consumo exibido será estimado e a
                   medição poderá ficar imprecisa até o próximo tanque completo.
@@ -543,7 +543,7 @@ function RefuelingModalForm({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+            <label className="block text-xs font-medium text-slate-600 mb-1.5">
               Observações — opcional
             </label>
             <input
@@ -552,14 +552,14 @@ function RefuelingModalForm({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Ex: Trecho rodoviário, ar-condicionado ligado..."
-              className="w-full h-11 px-3.5 rounded-lg bg-[#0B0D12] border border-[#232A3B] text-sm text-[#F1F5F9] placeholder-[#64748B] focus:outline-none focus:border-[#3B82F6]"
+              className="w-full h-11 px-3.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600"
             />
           </div>
 
-          <div className="grid grid-cols-3 gap-3 p-3.5 rounded-xl bg-[#161B26] border border-[#232A3B]">
+          <div className="grid grid-cols-3 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
             <div>
-              <div className="text-xs text-[#94A3B8]">Distância</div>
-              <div className="font-mono text-sm font-semibold text-[#F1F5F9] tabular-nums mt-0.5">
+              <div className="text-xs text-slate-500">Distância</div>
+              <div className="font-mono text-sm font-semibold text-slate-900 tabular-nums mt-0.5">
                 {preview.distance !== null
                   ? formatKm(preview.distance)
                   : odometerContext.prevRecord
@@ -568,16 +568,16 @@ function RefuelingModalForm({
               </div>
             </div>
             <div>
-              <div className="text-xs text-[#94A3B8]">Consumo prev.</div>
-              <div className="font-mono text-sm font-semibold text-[#38BDF8] tabular-nums mt-0.5">
+              <div className="text-xs text-slate-500">Consumo prev.</div>
+              <div className="font-mono text-sm font-semibold text-emerald-600 tabular-nums mt-0.5">
                 {preview.consumption !== null
                   ? `${formatDecimal(preview.consumption)} km/l`
                   : '—'}
               </div>
             </div>
             <div>
-              <div className="text-xs text-[#94A3B8]">Custo por km</div>
-              <div className="font-mono text-sm font-semibold text-[#F1F5F9] tabular-nums mt-0.5">
+              <div className="text-xs text-slate-500">Custo por km</div>
+              <div className="font-mono text-sm font-semibold text-slate-900 tabular-nums mt-0.5">
                 {preview.costPerKm !== null
                   ? `${formatCurrency(preview.costPerKm)}/km`
                   : '—'}
@@ -589,13 +589,13 @@ function RefuelingModalForm({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-lg text-sm font-medium text-[#94A3B8] hover:text-white hover:bg-[#1B2130] transition-colors whitespace-nowrap shrink-0"
+              className="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap shrink-0"
             >
               Cancelar
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors whitespace-nowrap shrink-0"
+              className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors whitespace-nowrap shrink-0"
             >
               {editingRefueling ? 'Salvar alterações' : 'Salvar abastecimento'}
             </button>

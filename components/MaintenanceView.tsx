@@ -74,20 +74,20 @@ const MaintenanceCard = React.memo(function MaintenanceCard({
   const isSoon = item.status === 'due_soon';
 
   const borderTone = isOverdue
-    ? 'border-red-500/40'
+    ? 'border-red-300'
     : isSoon
-      ? 'border-amber-500/40'
-      : 'border-[#232A3B]';
+      ? 'border-amber-300'
+      : 'border-slate-200';
   const barColor = isOverdue
     ? 'bg-red-500'
     : isSoon
-      ? 'bg-amber-400'
-      : 'bg-[#38BDF8]';
+      ? 'bg-amber-500'
+      : 'bg-emerald-500';
   const statusTextColor = isOverdue
-    ? 'text-red-400'
+    ? 'text-red-600'
     : isSoon
-      ? 'text-amber-300'
-      : 'text-emerald-400';
+      ? 'text-amber-600'
+      : 'text-emerald-600';
 
   const StatusIcon = isOverdue
     ? AlertCircle
@@ -108,12 +108,12 @@ const MaintenanceCard = React.memo(function MaintenanceCard({
 
   return (
     <div
-      className={`bg-[#12161F] border ${borderTone} rounded-xl p-5 flex flex-col justify-between gap-4`}
+      className={`bg-white border ${borderTone} rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]`}
     >
       <div className="space-y-3.5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <div className="text-xs text-[#94A3B8] flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            <div className="text-xs text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-0.5">
               <span>{item.category}</span>
               <span aria-hidden="true">·</span>
               <span className="font-mono tabular-nums">
@@ -128,7 +128,7 @@ const MaintenanceCard = React.memo(function MaintenanceCard({
                 </>
               )}
             </div>
-            <h2 className="font-display text-lg font-semibold text-[#F1F5F9] truncate mt-0.5">
+            <h2 className="font-display text-lg font-semibold text-slate-900 truncate mt-0.5">
               {item.title}
             </h2>
           </div>
@@ -144,15 +144,15 @@ const MaintenanceCard = React.memo(function MaintenanceCard({
         {/* Progress bar */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-xs font-mono tabular-nums">
-            <span className="text-[#CBD5E1]">
+            <span className="text-slate-700">
               Rodados: {formatKm(item.kmDrivenSinceLast)} /{' '}
               {formatKm(item.intervalKm)}
             </span>
-            <span className="text-[#94A3B8]">
+            <span className="text-slate-500 font-semibold">
               {Math.round(item.progressPct)}%
             </span>
           </div>
-          <div className="w-full h-2 rounded-full bg-[#0B0D12] overflow-hidden">
+          <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
             <div
               className={`h-full rounded-full ${barColor}`}
               style={{ width: `${Math.min(100, item.progressPct)}%` }}
@@ -161,29 +161,29 @@ const MaintenanceCard = React.memo(function MaintenanceCard({
         </div>
 
         {/* KM details row */}
-        <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#1E2534] text-xs">
+        <div className="grid grid-cols-3 gap-2 pt-2.5 border-t border-slate-100 text-xs">
           <div>
-            <span className="text-[#64748B] block">Última troca</span>
-            <span className="font-mono text-[#F1F5F9] tabular-nums mt-0.5 block">
+            <span className="text-slate-500 block">Última troca</span>
+            <span className="font-mono font-medium text-slate-900 tabular-nums mt-0.5 block">
               {formatKm(item.lastDoneKm)}
             </span>
           </div>
           <div>
-            <span className="text-[#64748B] block">Odômetro atual</span>
-            <span className="font-mono text-[#CBD5E1] tabular-nums mt-0.5 block">
+            <span className="text-slate-500 block">Odômetro atual</span>
+            <span className="font-mono font-medium text-slate-700 tabular-nums mt-0.5 block">
               {formatKm(item.currentOdometerKm)}
             </span>
           </div>
           <div>
-            <span className="text-[#64748B] block">Próxima troca</span>
-            <span className="font-mono text-[#38BDF8] font-semibold tabular-nums mt-0.5 block">
+            <span className="text-slate-500 block">Próxima troca</span>
+            <span className="font-mono text-blue-600 font-semibold tabular-nums mt-0.5 block">
               {formatKm(item.nextDueKm)}
             </span>
           </div>
         </div>
 
         {(item.lastDoneDate || item.nextDueDate || item.notes) && (
-          <div className="text-xs text-[#94A3B8] space-y-1">
+          <div className="text-xs text-slate-500 space-y-1">
             {(item.lastDoneDate || item.nextDueDate) && (
               <div className="font-mono tabular-nums">
                 {item.lastDoneDate &&
@@ -193,17 +193,17 @@ const MaintenanceCard = React.memo(function MaintenanceCard({
                   `Limite temporal: ${formatDateBR(item.nextDueDate)}`}
               </div>
             )}
-            {item.notes && <p className="text-[#CBD5E1]">{item.notes}</p>}
+            {item.notes && <p className="text-slate-700">{item.notes}</p>}
           </div>
         )}
       </div>
 
       {/* Actions */}
-      <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#1E2534]">
+      <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
         <button
           type="button"
           onClick={handleRenew}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-xs font-semibold text-white transition-colors whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-xs font-semibold text-white transition-colors whitespace-nowrap shrink-0"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           Registrar troca
@@ -213,7 +213,7 @@ const MaintenanceCard = React.memo(function MaintenanceCard({
           <button
             type="button"
             onClick={handleEdit}
-            className="p-2 rounded-lg text-[#94A3B8] hover:text-white hover:bg-[#232A3B] transition-colors"
+            className="p-2 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors"
             aria-label={`Editar ${item.title}`}
           >
             <Edit2 className="w-4 h-4" />
@@ -221,7 +221,7 @@ const MaintenanceCard = React.memo(function MaintenanceCard({
           <button
             type="button"
             onClick={handleDelete}
-            className="p-2 rounded-lg text-[#94A3B8] hover:text-red-400 hover:bg-red-500/10 transition-colors"
+            className="p-2 rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors"
             aria-label={`Excluir ${item.title}`}
           >
             <Trash2 className="w-4 h-4" />
@@ -285,7 +285,8 @@ export const MaintenanceView = React.memo(function MaintenanceView({
         return false;
       }
       if (q) {
-        const hay = `${item.title} ${item.category} ${item.notes || ''}`.toLowerCase();
+        const hay =
+          `${item.title} ${item.category} ${item.notes || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -314,8 +315,8 @@ export const MaintenanceView = React.memo(function MaintenanceView({
 
   if (!vehicle) {
     return (
-      <div className="bg-[#12161F] border border-[#232A3B] rounded-xl p-8 text-center">
-        <p className="text-sm text-[#94A3B8]">
+      <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center">
+        <p className="text-sm text-slate-600">
           Cadastre ou selecione um veículo para acompanhar manutenções por
           quilometragem.
         </p>
@@ -324,22 +325,22 @@ export const MaintenanceView = React.memo(function MaintenanceView({
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {/* Header & Odômetro sincronizado */}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-[#12161F] border border-[#232A3B] rounded-xl p-5">
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-5 border-b border-slate-200">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#94A3B8]">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-500">
             <span>
               {vehicle.brand} {vehicle.name}
             </span>
             <span aria-hidden="true">·</span>
-            <span className="font-mono tabular-nums text-[#38BDF8]">
+            <span className="font-mono tabular-nums font-semibold text-blue-600">
               Odômetro atual: {formatKm(effectiveOdometerKm)}
             </span>
             <span aria-hidden="true">·</span>
             <span>Atualizado automaticamente pelos abastecimentos</span>
           </div>
-          <h1 className="font-display text-2xl font-bold text-[#F1F5F9] mt-1">
+          <h1 className="font-display text-2xl font-bold text-slate-900 mt-1">
             Manutenção preventiva
           </h1>
         </div>
@@ -347,7 +348,7 @@ export const MaintenanceView = React.memo(function MaintenanceView({
         <button
           type="button"
           onClick={handleOpenNew}
-          className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-sm font-semibold text-white transition-colors whitespace-nowrap shrink-0 self-start lg:self-auto"
+          className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-sm font-semibold text-white transition-colors whitespace-nowrap shrink-0 self-start lg:self-auto"
         >
           <Plus className="w-4 h-4" />
           Nova manutenção
@@ -356,62 +357,70 @@ export const MaintenanceView = React.memo(function MaintenanceView({
 
       {/* 4 Summary Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-[#12161F] border border-[#232A3B] rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs text-[#94A3B8]">
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <div className="flex items-center justify-between text-xs text-slate-500">
             <span>Em dia</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            <span className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <CheckCircle2 className="w-4 h-4" />
+            </span>
           </div>
-          <div className="font-mono text-2xl font-bold text-emerald-400 tabular-nums mt-2">
+          <div className="font-mono text-2xl font-bold text-emerald-600 tabular-nums mt-2">
             {summary.okCount}
           </div>
-          <p className="text-xs text-[#64748B] mt-1">Dentro do intervalo</p>
+          <p className="text-xs text-slate-500 mt-1">Dentro do intervalo</p>
         </div>
 
-        <div className="bg-[#12161F] border border-[#232A3B] rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs text-[#94A3B8]">
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <div className="flex items-center justify-between text-xs text-slate-500">
             <span>Próximas da troca</span>
-            <AlertTriangle className="w-4 h-4 text-amber-400" />
+            <span className="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+              <AlertTriangle className="w-4 h-4" />
+            </span>
           </div>
-          <div className="font-mono text-2xl font-bold text-amber-300 tabular-nums mt-2">
+          <div className="font-mono text-2xl font-bold text-amber-600 tabular-nums mt-2">
             {summary.dueSoonCount}
           </div>
-          <p className="text-xs text-[#64748B] mt-1">Atenção preventiva</p>
+          <p className="text-xs text-slate-500 mt-1">Atenção preventiva</p>
         </div>
 
-        <div className="bg-[#12161F] border border-[#232A3B] rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs text-[#94A3B8]">
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <div className="flex items-center justify-between text-xs text-slate-500">
             <span>Vencidas</span>
-            <AlertCircle className="w-4 h-4 text-red-400" />
+            <span className="w-7 h-7 rounded-lg bg-red-50 text-red-600 flex items-center justify-center">
+              <AlertCircle className="w-4 h-4" />
+            </span>
           </div>
-          <div className="font-mono text-2xl font-bold text-red-400 tabular-nums mt-2">
+          <div className="font-mono text-2xl font-bold text-red-600 tabular-nums mt-2">
             {summary.overdueCount}
           </div>
-          <p className="text-xs text-[#64748B] mt-1">Troca recomendada agora</p>
+          <p className="text-xs text-slate-500 mt-1">Troca recomendada agora</p>
         </div>
 
-        <div className="bg-[#12161F] border border-[#232A3B] rounded-xl p-4">
-          <div className="flex items-center justify-between text-xs text-[#94A3B8]">
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <div className="flex items-center justify-between text-xs text-slate-500">
             <span>Custo registrado</span>
-            <Wallet className="w-4 h-4 text-[#38BDF8]" />
+            <span className="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+              <Wallet className="w-4 h-4" />
+            </span>
           </div>
-          <div className="font-mono text-2xl font-bold text-[#F1F5F9] tabular-nums mt-2">
+          <div className="font-mono text-2xl font-bold text-slate-900 tabular-nums mt-2">
             {formatCurrency(summary.totalCost)}
           </div>
-          <p className="text-xs text-[#64748B] mt-1">Soma das últimas trocas</p>
+          <p className="text-xs text-slate-500 mt-1">Soma das últimas trocas</p>
         </div>
       </div>
 
       {/* Filters */}
       {computedMaintenances.length > 0 && (
-        <div className="bg-[#12161F] border border-[#232A3B] rounded-xl p-4 flex flex-col lg:flex-row lg:items-center gap-3">
+        <div className="bg-slate-50/70 border border-slate-200 rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center gap-3">
           <div className="relative flex-1 min-w-0">
-            <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar manutenção (ex: óleo, filtro, freio)..."
-              className="w-full h-10 pl-10 pr-3.5 rounded-lg bg-[#0B0D12] border border-[#232A3B] text-sm text-[#F1F5F9] placeholder-[#64748B] focus:outline-none focus:border-[#3B82F6]"
+              className="w-full h-10 pl-10 pr-3.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600"
             />
           </div>
 
@@ -424,7 +433,7 @@ export const MaintenanceView = React.memo(function MaintenanceView({
                   e.target.value as 'ALL' | MaintenanceCategory
                 )
               }
-              className="h-10 px-3 rounded-lg bg-[#0B0D12] border border-[#232A3B] text-sm text-[#F1F5F9] focus:outline-none focus:border-[#3B82F6]"
+              className="h-10 px-3 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-blue-600"
             >
               {CATEGORY_FILTER_OPTIONS.map((cat) => (
                 <option key={cat} value={cat}>
@@ -433,16 +442,16 @@ export const MaintenanceView = React.memo(function MaintenanceView({
               ))}
             </select>
 
-            <div className="flex items-center gap-1 p-1 bg-[#0B0D12] border border-[#232A3B] rounded-lg">
+            <div className="flex items-center gap-1 p-1 bg-white border border-slate-200 rounded-xl">
               {STATUS_FILTER_OPTIONS.map((opt) => (
                 <button
                   key={opt.id}
                   type="button"
                   onClick={() => setStatusFilter(opt.id)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                  className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                     statusFilter === opt.id
-                      ? 'bg-[#2563EB] text-white'
-                      : 'text-[#94A3B8] hover:text-white'
+                      ? 'bg-blue-600 text-white'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   {opt.label}
@@ -455,15 +464,15 @@ export const MaintenanceView = React.memo(function MaintenanceView({
 
       {/* List or Empty State */}
       {computedMaintenances.length === 0 ? (
-        <div className="bg-[#12161F] border border-[#232A3B] rounded-xl p-8 sm:p-10 text-center space-y-5">
+        <div className="bg-white border border-slate-200 rounded-2xl p-8 sm:p-10 text-center space-y-5">
           <div>
-            <div className="w-12 h-12 rounded-xl bg-[#2563EB]/15 text-[#38BDF8] flex items-center justify-center mx-auto mb-3">
+            <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-3">
               <Wrench className="w-6 h-6" />
             </div>
-            <h2 className="font-display text-lg font-semibold text-[#F1F5F9]">
+            <h2 className="font-display text-lg font-semibold text-slate-900">
               Controle automático de manutenções por KM
             </h2>
-            <p className="text-sm text-[#94A3B8] mt-1.5 max-w-xl mx-auto leading-relaxed">
+            <p className="text-sm text-slate-600 mt-1.5 max-w-xl mx-auto leading-relaxed">
               Cadastre itens como troca de óleo a cada 10.000 km. A cada
               abastecimento registrado, a quilometragem restante e os alertas
               são atualizados automaticamente.
@@ -474,7 +483,7 @@ export const MaintenanceView = React.memo(function MaintenanceView({
             <button
               type="button"
               onClick={handleQuickCreateOil}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-xs sm:text-sm font-semibold text-white transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-xs sm:text-sm font-semibold text-white transition-colors whitespace-nowrap"
             >
               <Plus className="w-4 h-4" />
               Ativar troca de óleo (10.000 km)
@@ -482,15 +491,15 @@ export const MaintenanceView = React.memo(function MaintenanceView({
             <button
               type="button"
               onClick={handleOpenNew}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0B0D12] border border-[#232A3B] hover:border-[#3B82F6] text-xs sm:text-sm font-medium text-[#F1F5F9] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-blue-500 text-xs sm:text-sm font-medium text-slate-700 transition-colors whitespace-nowrap"
             >
               Adicionar item personalizado
             </button>
           </div>
         </div>
       ) : filteredItems.length === 0 ? (
-        <div className="bg-[#12161F] border border-[#232A3B] rounded-xl p-8 text-center">
-          <p className="text-sm text-[#94A3B8]">
+        <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center">
+          <p className="text-sm text-slate-600">
             Nenhuma manutenção corresponde aos filtros selecionados.
           </p>
         </div>

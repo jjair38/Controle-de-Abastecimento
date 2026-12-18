@@ -61,7 +61,6 @@ export function LoginScreen() {
     setError(null);
     setLoading(true);
     try {
-      // Call signInWithPopup synchronously inside click gesture (no preceding await)
       await signInWithPopup(auth, googleProvider);
     } catch (err) {
       setError(formatAuthError(err));
@@ -83,8 +82,8 @@ export function LoginScreen() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0D12] text-[#F1F5F9] flex flex-col justify-center items-center px-4 py-10">
-      <div className="w-full max-w-md bg-[#12161F] border border-[#232A3B] rounded-2xl p-7 sm:p-8 shadow-2xl space-y-6">
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col justify-center items-center px-4 py-10">
+      <div className="w-full max-w-md bg-white border border-slate-200 rounded-2xl p-7 sm:p-8 shadow-sm space-y-6">
         <div className="flex flex-col items-center text-center">
           <Image
             src="/assets/aistudio/Logotipo_JJ_Automotivo_em_Azul_e_Prata_6621a1b1.png"
@@ -93,39 +92,39 @@ export function LoginScreen() {
             height={104}
             referrerPolicy="no-referrer"
             priority
-            className="w-24 h-24 rounded-2xl object-cover border border-[#232A3B] mb-4"
+            className="w-24 h-24 rounded-2xl object-cover border border-slate-200 mb-4"
           />
-          <p className="text-xs font-medium text-[#38BDF8]">
+          <p className="text-xs font-semibold text-blue-600">
             Acesso pessoal sincronizado
           </p>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#F1F5F9] mt-1 tracking-tight text-balance">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1 tracking-tight text-balance">
             Controle de Abastecimento - Jair
           </h1>
-          <p className="text-sm text-[#94A3B8] mt-2 leading-relaxed">
+          <p className="text-sm text-slate-600 mt-2 leading-relaxed">
             Entre com sua conta Google para manter todos os veículos,
             abastecimentos e relatórios salvos automaticamente na nuvem, no
             celular e no computador.
           </p>
         </div>
 
-        <div className="space-y-3 pt-2 border-t border-[#1E2534]">
+        <div className="space-y-3 pt-4 border-t border-slate-100">
           <div className="flex items-start gap-3">
-            <Fuel className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
-            <p className="text-xs text-[#CBD5E1] leading-relaxed">
+            <Fuel className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+            <p className="text-xs text-slate-600 leading-relaxed">
               Registro rápido com cálculo automático de preço por litro, km/l e
               custo por quilômetro.
             </p>
           </div>
           <div className="flex items-start gap-3">
-            <BarChart3 className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
-            <p className="text-xs text-[#CBD5E1] leading-relaxed">
+            <BarChart3 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+            <p className="text-xs text-slate-600 leading-relaxed">
               Gráficos mensais, trimestrais, semestrais e anuais com alertas
               inteligentes.
             </p>
           </div>
           <div className="flex items-start gap-3">
-            <ShieldCheck className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
-            <p className="text-xs text-[#CBD5E1] leading-relaxed">
+            <ShieldCheck className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />
+            <p className="text-xs text-slate-600 leading-relaxed">
               Dados salvos permanentemente na sua conta Google, sem perder ao
               fechar ou trocar de aparelho.
             </p>
@@ -133,17 +132,17 @@ export function LoginScreen() {
         </div>
 
         {error && (
-          <div className="p-3.5 rounded-lg bg-red-500/10 border border-red-500/30 text-xs text-red-200 leading-relaxed space-y-2.5">
+          <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 leading-relaxed space-y-2.5">
             <p>{error}</p>
             {currentDomain && (
-              <div className="pt-2 border-t border-red-500/20 flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] text-red-100 truncate">
+              <div className="pt-2 border-t border-red-200 flex items-center justify-between gap-2">
+                <span className="font-mono text-[11px] text-red-800 truncate">
                   Domínio: {currentDomain}
                 </span>
                 <button
                   type="button"
                   onClick={handleCopyDomain}
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded bg-red-500/20 hover:bg-red-500/30 text-[11px] text-white shrink-0"
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded bg-red-100 hover:bg-red-200 text-[11px] text-red-900 font-medium shrink-0"
                 >
                   {copiedDomain ? (
                     <>
@@ -159,7 +158,7 @@ export function LoginScreen() {
                 </button>
               </div>
             )}
-            <p className="text-[11px] text-[#CBD5E1]">
+            <p className="text-[11px] text-slate-600">
               Projeto Firebase:{' '}
               <span className="font-mono">{firebaseConfig.projectId}</span>
             </p>
@@ -170,7 +169,7 @@ export function LoginScreen() {
           type="button"
           onClick={handleGoogleLogin}
           disabled={loading}
-          className="w-full h-11 px-5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-60 text-sm font-semibold text-white transition-colors inline-flex items-center justify-center gap-2.5"
+          className="w-full h-11 px-5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-sm font-semibold text-white transition-colors inline-flex items-center justify-center gap-2.5"
         >
           <LogIn className="w-4 h-4" />
           <span>{loading ? 'Conectando ao Google...' : 'Entrar com Google'}</span>

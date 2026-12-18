@@ -93,67 +93,67 @@ const VehicleCard = React.memo(function VehicleCard({
 
   return (
     <div
-      className={`rounded-xl border p-5 transition-colors flex flex-col justify-between gap-4 ${
+      className={`rounded-2xl border p-5 transition-colors flex flex-col justify-between gap-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] ${
         isActive
-          ? 'bg-[#141A26] border-[#2563EB]'
-          : 'bg-[#12161F] border-[#232A3B] hover:border-[#334155]'
+          ? 'bg-blue-50/40 border-blue-500'
+          : 'bg-white border-slate-200 hover:border-slate-300'
       }`}
     >
       <div>
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <div className="text-xs text-[#94A3B8]">
+            <div className="text-xs text-slate-500">
               {v.brand} · {v.year} · {v.defaultFuel}
             </div>
-            <h2 className="font-display text-lg font-semibold text-[#F1F5F9] truncate mt-0.5">
+            <h2 className="font-display text-lg font-semibold text-slate-900 truncate mt-0.5">
               {v.name}
             </h2>
           </div>
           {isActive && (
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-[#38BDF8] shrink-0">
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 shrink-0">
               <Check className="w-3.5 h-3.5" />
               Ativo
             </span>
           )}
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t border-[#1E2534] text-xs">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t border-slate-100 text-xs">
           <div>
-            <span className="text-[#64748B] block">Odômetro</span>
-            <span className="font-mono text-[#F1F5F9] tabular-nums mt-0.5 block">
+            <span className="text-slate-500 block">Odômetro</span>
+            <span className="font-mono font-medium text-slate-900 tabular-nums mt-0.5 block">
               {formatKm(effectiveOdometer)}
             </span>
           </div>
           <div>
-            <span className="text-[#64748B] block">Registros</span>
-            <span className="font-mono text-[#F1F5F9] tabular-nums mt-0.5 block">
+            <span className="text-slate-500 block">Registros</span>
+            <span className="font-mono font-medium text-slate-900 tabular-nums mt-0.5 block">
               {refuelingsCount}
             </span>
           </div>
           <div>
-            <span className="text-[#64748B] block">Consumo</span>
-            <span className="font-mono text-[#38BDF8] font-semibold tabular-nums mt-0.5 block">
+            <span className="text-slate-500 block">Consumo</span>
+            <span className="font-mono text-emerald-600 font-semibold tabular-nums mt-0.5 block">
               {overallAvgConsumption !== null
                 ? `${formatDecimal(overallAvgConsumption)} km/l`
                 : '—'}
             </span>
           </div>
           <div>
-            <span className="text-[#64748B] block">Total gasto</span>
-            <span className="font-mono text-[#F1F5F9] tabular-nums mt-0.5 block">
+            <span className="text-slate-500 block">Total gasto</span>
+            <span className="font-mono font-medium text-slate-900 tabular-nums mt-0.5 block">
               {formatCurrency(overallTotalSpent)}
             </span>
           </div>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#1E2534]">
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
         <div className="flex items-center gap-2">
           {!isActive && (
             <button
               type="button"
               onClick={handleSelect}
-              className="px-3 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-xs font-semibold text-white transition-colors whitespace-nowrap"
+              className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-xs font-semibold text-white transition-colors whitespace-nowrap"
             >
               Selecionar
             </button>
@@ -162,9 +162,9 @@ const VehicleCard = React.memo(function VehicleCard({
             <button
               type="button"
               onClick={handleExport}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0B0D12] border border-[#232A3B] hover:border-[#3B82F6] text-xs font-medium text-[#CBD5E1] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-blue-500 text-xs font-medium text-slate-700 transition-colors whitespace-nowrap"
             >
-              <Download className="w-3.5 h-3.5 text-[#38BDF8]" />
+              <Download className="w-3.5 h-3.5 text-blue-600" />
               CSV
             </button>
           )}
@@ -174,7 +174,7 @@ const VehicleCard = React.memo(function VehicleCard({
           <button
             type="button"
             onClick={handleEdit}
-            className="p-2 rounded-lg text-[#94A3B8] hover:text-white hover:bg-[#232A3B] transition-colors"
+            className="p-2 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors"
             aria-label={`Editar ${v.brand} ${v.name}`}
           >
             <Edit2 className="w-4 h-4" />
@@ -182,7 +182,7 @@ const VehicleCard = React.memo(function VehicleCard({
           <button
             type="button"
             onClick={handleDelete}
-            className="p-2 rounded-lg text-[#94A3B8] hover:text-red-400 hover:bg-red-500/10 transition-colors"
+            className="p-2 rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors"
             aria-label={`Excluir ${v.brand} ${v.name}`}
           >
             <Trash2 className="w-4 h-4" />
@@ -285,10 +285,10 @@ export const VehiclesView = React.memo(function VehiclesView({
       <section className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="font-display text-2xl font-bold text-[#F1F5F9]">
+            <h1 className="font-display text-2xl font-bold text-slate-900">
               Meus veículos
             </h1>
-            <p className="text-xs text-[#94A3B8] mt-1">
+            <p className="text-xs text-slate-500 mt-1">
               Gerencie múltiplos veículos com históricos e médias totalmente
               separados na nuvem.
             </p>
@@ -296,7 +296,7 @@ export const VehiclesView = React.memo(function VehiclesView({
           <button
             type="button"
             onClick={onAddVehicle}
-            className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-sm font-semibold text-white transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
+            className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-sm font-semibold text-white transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
           >
             <Plus className="w-4 h-4" />
             Cadastrar veículo
@@ -304,12 +304,14 @@ export const VehiclesView = React.memo(function VehiclesView({
         </div>
 
         {vehicles.length === 0 ? (
-          <div className="bg-[#12161F] border border-[#232A3B] rounded-xl p-10 text-center">
-            <Car className="w-8 h-8 text-[#38BDF8] mx-auto mb-3" />
-            <h2 className="font-display text-lg font-semibold text-[#F1F5F9]">
+          <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center">
+            <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-3">
+              <Car className="w-6 h-6" />
+            </div>
+            <h2 className="font-display text-lg font-semibold text-slate-900">
               Nenhum veículo cadastrado
             </h2>
-            <p className="text-sm text-[#94A3B8] mt-1 max-w-md mx-auto">
+            <p className="text-sm text-slate-600 mt-1 max-w-md mx-auto">
               Cadastre seu veículo ou carregue dados de demonstração para
               explorar os gráficos e relatórios.
             </p>
@@ -317,7 +319,7 @@ export const VehiclesView = React.memo(function VehiclesView({
               <button
                 type="button"
                 onClick={onAddVehicle}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-sm font-semibold text-white transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-sm font-semibold text-white transition-colors"
               >
                 <Plus className="w-4 h-4" />
                 Cadastrar veículo
@@ -325,9 +327,9 @@ export const VehiclesView = React.memo(function VehiclesView({
               <button
                 type="button"
                 onClick={handleOpenLoadDemo}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#181D29] border border-[#232A3B] hover:border-[#3B82F6] text-sm font-medium text-[#F1F5F9] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-blue-500 text-sm font-medium text-slate-700 transition-colors"
               >
-                <RotateCcw className="w-4 h-4 text-[#38BDF8]" />
+                <RotateCcw className="w-4 h-4 text-blue-600" />
                 Carregar dados de exemplo
               </button>
             </div>
@@ -348,14 +350,16 @@ export const VehiclesView = React.memo(function VehiclesView({
       </section>
 
       {/* Google Account Section */}
-      <section className="bg-[#12161F] border border-[#232A3B] rounded-xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <section className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
         <div className="flex items-start gap-3 min-w-0">
-          <UserCheck className="w-5 h-5 text-[#38BDF8] shrink-0 mt-0.5" />
+          <div className="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+            <UserCheck className="w-5 h-5" />
+          </div>
           <div className="min-w-0">
-            <h2 className="font-display text-base font-semibold text-[#F1F5F9]">
+            <h2 className="font-display text-base font-semibold text-slate-900">
               Conta Google conectada
             </h2>
-            <p className="text-xs text-[#94A3B8] mt-1 truncate">
+            <p className="text-xs text-slate-500 mt-1 truncate">
               {userName} · {userEmail}
             </p>
           </div>
@@ -363,7 +367,7 @@ export const VehiclesView = React.memo(function VehiclesView({
         <button
           type="button"
           onClick={onSignOut}
-          className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-[#0B0D12] border border-[#232A3B] hover:border-red-500/40 text-xs font-medium text-[#CBD5E1] hover:text-red-300 transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
+          className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:bg-red-50 text-xs font-medium text-slate-700 hover:text-red-600 transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
         >
           <LogOut className="w-4 h-4" />
           Sair da conta
@@ -371,14 +375,16 @@ export const VehiclesView = React.memo(function VehiclesView({
       </section>
 
       {/* Backup & Data Section */}
-      <section className="bg-[#12161F] border border-[#232A3B] rounded-xl p-6 space-y-4">
+      <section className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
         <div className="flex items-start gap-3">
-          <Database className="w-5 h-5 text-[#38BDF8] shrink-0 mt-0.5" />
+          <div className="w-9 h-9 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+            <Database className="w-5 h-5" />
+          </div>
           <div>
-            <h2 className="font-display text-base font-semibold text-[#F1F5F9]">
+            <h2 className="font-display text-base font-semibold text-slate-900">
               Backup e sincronização na nuvem
             </h2>
-            <p className="text-xs text-[#94A3B8] mt-1 leading-relaxed max-w-2xl">
+            <p className="text-xs text-slate-600 mt-1 leading-relaxed max-w-2xl">
               Todos os seus veículos, abastecimentos e manutenções ficam salvos
               na sua conta Google em tempo real. Você também pode exportar ou
               restaurar uma cópia de segurança em arquivo JSON.
@@ -388,10 +394,10 @@ export const VehiclesView = React.memo(function VehiclesView({
 
         {backupFeedback && (
           <div
-            className={`p-3 rounded-lg border text-xs ${
+            className={`p-3 rounded-xl border text-xs ${
               backupFeedback.ok
-                ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
-                : 'bg-red-500/10 border-red-500/30 text-red-300'
+                ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                : 'bg-red-50 border-red-200 text-red-700'
             }`}
           >
             {backupFeedback.message}
@@ -402,7 +408,7 @@ export const VehiclesView = React.memo(function VehiclesView({
           <button
             type="button"
             onClick={onExportBackup}
-            className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-xs font-semibold text-white transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-xs font-semibold text-white transition-colors whitespace-nowrap"
           >
             <Download className="w-4 h-4" />
             Exportar backup (.json)
@@ -411,9 +417,9 @@ export const VehiclesView = React.memo(function VehiclesView({
           <button
             type="button"
             onClick={handleTriggerFileInput}
-            className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-[#0B0D12] border border-[#232A3B] hover:border-[#3B82F6] text-xs font-medium text-[#F1F5F9] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-white border border-slate-200 hover:border-blue-500 text-xs font-medium text-slate-700 transition-colors whitespace-nowrap"
           >
-            <Upload className="w-4 h-4 text-[#38BDF8]" />
+            <Upload className="w-4 h-4 text-blue-600" />
             Restaurar backup (.json)
           </button>
           <input
@@ -427,16 +433,16 @@ export const VehiclesView = React.memo(function VehiclesView({
           <button
             type="button"
             onClick={handleOpenLoadDemo}
-            className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-[#0B0D12] border border-[#232A3B] hover:border-[#3B82F6] text-xs font-medium text-[#CBD5E1] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-white border border-slate-200 hover:border-blue-500 text-xs font-medium text-slate-700 transition-colors whitespace-nowrap"
           >
-            <RotateCcw className="w-4 h-4" />
+            <RotateCcw className="w-4 h-4 text-slate-500" />
             Carregar dados de exemplo
           </button>
 
           <button
             type="button"
             onClick={handleOpenClearAll}
-            className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-[#0B0D12] border border-[#232A3B] hover:border-red-500/40 text-xs font-medium text-red-400 transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-white border border-red-200 hover:bg-red-50 text-xs font-medium text-red-600 transition-colors whitespace-nowrap"
           >
             <Trash2 className="w-4 h-4" />
             Limpar tudo

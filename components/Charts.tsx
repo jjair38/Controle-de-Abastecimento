@@ -27,7 +27,7 @@ export const TrendLineChart = React.memo(function TrendLineChart({
   data,
   unit,
   valueFormatter,
-  accentColor = '#3B82F6',
+  accentColor = '#2563EB',
   emptyMessage = 'Sem dados suficientes no período selecionado.',
 }: TrendLineChartProps) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
@@ -63,7 +63,9 @@ export const TrendLineChart = React.memo(function TrendLineChart({
     });
 
     const linePath = coords
-      .map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`)
+      .map(
+        (pt, i) => `${i === 0 ? 'M' : 'L'} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`
+      )
       .join(' ');
 
     const areaPath =
@@ -101,30 +103,33 @@ export const TrendLineChart = React.memo(function TrendLineChart({
   );
 
   return (
-    <div className="bg-[#12161F] border border-[#232A3B] rounded-xl p-5 flex flex-col justify-between">
+    <div className="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
       <div className="flex items-start justify-between gap-4 mb-4">
         <div className="min-w-0">
-          <h3 className="font-display text-base font-semibold text-[#F1F5F9] truncate">
+          <h3 className="font-display text-base font-semibold text-slate-900 truncate">
             {title}
           </h3>
-          <p className="text-xs text-[#94A3B8] mt-0.5">{subtitle}</p>
+          <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>
         </div>
         {activePoint ? (
           <div className="text-right shrink-0">
-            <div className="font-mono text-sm font-semibold text-[#38BDF8] tabular-nums">
+            <div
+              className="font-mono text-sm font-bold tabular-nums"
+              style={{ color: accentColor }}
+            >
               {valueFormatter(activePoint.value)}
             </div>
-            <div className="text-xs text-[#94A3B8] tabular-nums">
+            <div className="text-xs text-slate-500 tabular-nums">
               {activePoint.label}
               {activePoint.isEstimated ? ' · Est.' : ''}
             </div>
           </div>
         ) : data.length > 0 ? (
           <div className="text-right shrink-0">
-            <div className="font-mono text-sm font-semibold text-[#F1F5F9] tabular-nums">
+            <div className="font-mono text-sm font-bold text-slate-900 tabular-nums">
               {valueFormatter(data[data.length - 1].value)}
             </div>
-            <div className="text-xs text-[#94A3B8]">
+            <div className="text-xs text-slate-500">
               Último ({data[data.length - 1].label})
             </div>
           </div>
@@ -132,8 +137,8 @@ export const TrendLineChart = React.memo(function TrendLineChart({
       </div>
 
       {!chartGeom || data.length === 0 ? (
-        <div className="h-[220px] flex items-center justify-center border border-dashed border-[#232A3B] rounded-lg px-4 text-center">
-          <p className="text-sm text-[#64748B]">{emptyMessage}</p>
+        <div className="h-[220px] flex items-center justify-center border border-dashed border-slate-200 bg-slate-50/50 rounded-xl px-4 text-center">
+          <p className="text-sm text-slate-500">{emptyMessage}</p>
         </div>
       ) : (
         <div className="relative w-full">
@@ -146,8 +151,8 @@ export const TrendLineChart = React.memo(function TrendLineChart({
           >
             <defs>
               <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor={accentColor} stopOpacity="0.28" />
-                <stop offset="100%" stopColor={accentColor} stopOpacity="0.0" />
+                <stop offset="0%" stopColor={accentColor} stopOpacity="0.22" />
+                <stop offset="100%" stopColor={accentColor} stopOpacity="0.01" />
               </linearGradient>
             </defs>
 
@@ -158,7 +163,7 @@ export const TrendLineChart = React.memo(function TrendLineChart({
                   x2={chartGeom.width - chartGeom.padRight}
                   y1={tick.y}
                   y2={tick.y}
-                  stroke="#1E2534"
+                  stroke="#E2E8F0"
                   strokeWidth="1"
                   strokeDasharray={i === 4 ? undefined : '3 3'}
                 />
@@ -184,7 +189,7 @@ export const TrendLineChart = React.memo(function TrendLineChart({
                 d={chartGeom.linePath}
                 fill="none"
                 stroke={accentColor}
-                strokeWidth="2.5"
+                strokeWidth="3"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
@@ -196,9 +201,9 @@ export const TrendLineChart = React.memo(function TrendLineChart({
                 x2={activePoint.x}
                 y1={chartGeom.padTop}
                 y2={chartGeom.padTop + chartGeom.innerH}
-                stroke="#38BDF8"
-                strokeOpacity="0.35"
-                strokeWidth="1"
+                stroke={accentColor}
+                strokeOpacity="0.4"
+                strokeWidth="1.5"
                 strokeDasharray="3 3"
               />
             )}
@@ -228,9 +233,9 @@ export const TrendLineChart = React.memo(function TrendLineChart({
                   <circle
                     cx={pt.x}
                     cy={pt.y}
-                    r={isHovered ? 6 : 4}
-                    fill={pt.isEstimated ? '#12161F' : accentColor}
-                    stroke={isHovered ? '#F1F5F9' : accentColor}
+                    r={isHovered ? 6 : 4.5}
+                    fill={pt.isEstimated ? '#FFFFFF' : accentColor}
+                    stroke={isHovered ? '#0F172A' : accentColor}
                     strokeWidth={pt.isEstimated ? 2.5 : 2}
                   />
                   {showLabel && (
@@ -238,7 +243,8 @@ export const TrendLineChart = React.memo(function TrendLineChart({
                       x={pt.x}
                       y={chartGeom.height - 10}
                       textAnchor="middle"
-                      fill={isHovered ? '#F1F5F9' : '#64748B'}
+                      fill={isHovered ? '#0F172A' : '#64748B'}
+                      fontWeight={isHovered ? '600' : '400'}
                       fontSize="11"
                       className="font-mono tabular-nums"
                     >
@@ -328,37 +334,40 @@ export const ColumnBarChart = React.memo(function ColumnBarChart({
   );
 
   return (
-    <div className="bg-[#12161F] border border-[#232A3B] rounded-xl p-5 flex flex-col justify-between">
+    <div className="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col justify-between shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
       <div className="flex items-start justify-between gap-4 mb-4">
         <div className="min-w-0">
-          <h3 className="font-display text-base font-semibold text-[#F1F5F9] truncate">
+          <h3 className="font-display text-base font-semibold text-slate-900 truncate">
             {title}
           </h3>
-          <p className="text-xs text-[#94A3B8] mt-0.5">{subtitle}</p>
+          <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>
         </div>
         {activeBar ? (
           <div className="text-right shrink-0">
-            <div className="font-mono text-sm font-semibold text-[#38BDF8] tabular-nums">
+            <div
+              className="font-mono text-sm font-bold tabular-nums"
+              style={{ color: barColor }}
+            >
               {valueFormatter(activeBar.value)}
             </div>
-            <div className="text-xs text-[#94A3B8] tabular-nums">
+            <div className="text-xs text-slate-500 tabular-nums">
               {activeBar.label}
               {activeBar.subLabel ? ` · ${activeBar.subLabel}` : ''}
             </div>
           </div>
         ) : data.length > 0 ? (
           <div className="text-right shrink-0">
-            <div className="font-mono text-sm font-semibold text-[#F1F5F9] tabular-nums">
+            <div className="font-mono text-sm font-bold text-slate-900 tabular-nums">
               {valueFormatter(totalSum)}
             </div>
-            <div className="text-xs text-[#94A3B8]">Total no período</div>
+            <div className="text-xs text-slate-500">Total no período</div>
           </div>
         ) : null}
       </div>
 
       {!chartGeom || data.length === 0 ? (
-        <div className="h-[220px] flex items-center justify-center border border-dashed border-[#232A3B] rounded-lg px-4 text-center">
-          <p className="text-sm text-[#64748B]">{emptyMessage}</p>
+        <div className="h-[220px] flex items-center justify-center border border-dashed border-slate-200 bg-slate-50/50 rounded-xl px-4 text-center">
+          <p className="text-sm text-slate-500">{emptyMessage}</p>
         </div>
       ) : (
         <div className="relative w-full">
@@ -376,7 +385,7 @@ export const ColumnBarChart = React.memo(function ColumnBarChart({
                   x2={chartGeom.width - chartGeom.padRight}
                   y1={tick.y}
                   y2={tick.y}
-                  stroke="#1E2534"
+                  stroke="#E2E8F0"
                   strokeWidth="1"
                   strokeDasharray={i === 4 ? undefined : '3 3'}
                 />
@@ -420,16 +429,17 @@ export const ColumnBarChart = React.memo(function ColumnBarChart({
                     y={b.y}
                     width={b.barW}
                     height={Math.max(b.barH, 3)}
-                    rx={5}
-                    fill={isHovered ? '#38BDF8' : barColor}
-                    fillOpacity={hoveredIdx !== null && !isHovered ? 0.45 : 0.92}
+                    rx={6}
+                    fill={isHovered ? '#0EA5E9' : barColor}
+                    fillOpacity={hoveredIdx !== null && !isHovered ? 0.35 : 0.95}
                   />
                   {showLabel && (
                     <text
                       x={b.centerX}
                       y={chartGeom.height - 10}
                       textAnchor="middle"
-                      fill={isHovered ? '#F1F5F9' : '#64748B'}
+                      fill={isHovered ? '#0F172A' : '#64748B'}
+                      fontWeight={isHovered ? '600' : '400'}
                       fontSize="11"
                       className="font-mono tabular-nums"
                     >

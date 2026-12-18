@@ -32,26 +32,26 @@ const FuelComparisonRow = React.memo(function FuelComparisonRow({
   row: FuelComparisonItem;
 }) {
   return (
-    <tr className="hover:bg-[#161B26]">
-      <td className="py-3 px-5 font-medium text-[#F1F5F9]">{row.fuelType}</td>
-      <td className="py-3 px-4 text-right font-mono text-xs text-[#CBD5E1] tabular-nums">
+    <tr className="hover:bg-slate-50/80 transition-colors">
+      <td className="py-3 px-5 font-medium text-slate-900">{row.fuelType}</td>
+      <td className="py-3 px-4 text-right font-mono text-xs text-slate-600 tabular-nums">
         {row.count}
       </td>
-      <td className="py-3 px-4 text-right font-mono text-xs text-[#CBD5E1] tabular-nums">
+      <td className="py-3 px-4 text-right font-mono text-xs text-slate-600 tabular-nums">
         {formatDecimal(row.totalLiters)} L
       </td>
-      <td className="py-3 px-4 text-right font-mono text-xs text-[#CBD5E1] tabular-nums">
+      <td className="py-3 px-4 text-right font-mono text-xs text-slate-600 tabular-nums">
         {formatKm(row.distanceKm)}
       </td>
-      <td className="py-3 px-4 text-right font-mono text-xs text-[#CBD5E1] tabular-nums">
+      <td className="py-3 px-4 text-right font-mono text-xs text-slate-600 tabular-nums">
         {formatCurrency(row.avgPricePerLiter)}
       </td>
-      <td className="py-3 px-4 text-right font-mono text-xs font-semibold text-[#38BDF8] tabular-nums">
+      <td className="py-3 px-4 text-right font-mono text-xs font-semibold text-emerald-600 tabular-nums">
         {row.avgConsumptionKmPerL !== null
           ? `${formatDecimal(row.avgConsumptionKmPerL)} km/l`
           : '—'}
       </td>
-      <td className="py-3 px-5 text-right font-mono text-xs text-[#F1F5F9] tabular-nums">
+      <td className="py-3 px-5 text-right font-mono text-xs font-medium text-slate-900 tabular-nums">
         {row.avgCostPerKm !== null
           ? `${formatCurrency(row.avgCostPerKm)}/km`
           : '—'}
@@ -99,7 +99,6 @@ export const ReportsView = React.memo(function ReportsView({
     [filteredRefuelings]
   );
 
-  // Chart 1: Evolução do consumo médio (por abastecimento no mês ou por mês nos demais períodos)
   const consumptionSeries = useMemo(() => {
     if (period === 'month') {
       return filteredRefuelings
@@ -120,7 +119,6 @@ export const ReportsView = React.memo(function ReportsView({
       }));
   }, [period, filteredRefuelings, monthlyBuckets]);
 
-  // Chart 2: Evolução dos gastos mensais
   const monthlySpendSeries = useMemo(
     () =>
       monthlyBuckets.map((b) => ({
@@ -132,7 +130,6 @@ export const ReportsView = React.memo(function ReportsView({
     [monthlyBuckets]
   );
 
-  // Chart 3: Evolução do preço do combustível (por registro no período filtrado)
   const fuelPriceSeries = useMemo(
     () =>
       filteredRefuelings.map((r) => ({
@@ -143,7 +140,6 @@ export const ReportsView = React.memo(function ReportsView({
     [filteredRefuelings]
   );
 
-  // Chart 4: Quilômetros percorridos por mês
   const monthlyDistanceSeries = useMemo(
     () =>
       monthlyBuckets.map((b) => ({
@@ -179,8 +175,8 @@ export const ReportsView = React.memo(function ReportsView({
 
   if (!vehicle) {
     return (
-      <div className="bg-[#12161F] border border-[#232A3B] rounded-xl p-8 text-center">
-        <p className="text-sm text-[#94A3B8]">
+      <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center">
+        <p className="text-sm text-slate-600">
           Cadastre ou selecione um veículo para gerar relatórios e gráficos.
         </p>
       </div>
@@ -192,26 +188,26 @@ export const ReportsView = React.memo(function ReportsView({
       {/* Header & Period Filter */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold text-[#F1F5F9]">
+          <h1 className="font-display text-2xl font-bold text-slate-900">
             Relatórios e desempenho
           </h1>
-          <p className="text-xs text-[#94A3B8] mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             {vehicle.brand} {vehicle.name} · Análise histórica de consumo,
             custos e quilometragem
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-1 p-1 bg-[#12161F] border border-[#232A3B] rounded-lg overflow-x-auto">
+          <div className="flex items-center gap-1 p-1 bg-slate-100 border border-slate-200 rounded-xl overflow-x-auto">
             {PERIOD_OPTIONS.map((opt) => (
               <button
                 key={opt.id}
                 type="button"
                 onClick={() => setPeriod(opt.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                   period === opt.id
-                    ? 'bg-[#2563EB] text-white'
-                    : 'text-[#94A3B8] hover:text-white'
+                    ? 'bg-blue-600 text-white shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 {opt.label}
@@ -223,9 +219,9 @@ export const ReportsView = React.memo(function ReportsView({
             type="button"
             disabled={filteredRefuelings.length === 0}
             onClick={handleExportCSV}
-            className="inline-flex items-center gap-2 h-9 px-3.5 rounded-lg bg-[#12161F] border border-[#232A3B] hover:border-[#3B82F6] text-xs font-medium text-[#F1F5F9] disabled:opacity-40 disabled:pointer-events-none transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 h-9 px-3.5 rounded-xl bg-white border border-slate-200 hover:border-blue-500 text-xs font-medium text-slate-700 disabled:opacity-40 disabled:pointer-events-none transition-colors whitespace-nowrap shrink-0"
           >
-            <Download className="w-3.5 h-3.5 text-[#38BDF8]" />
+            <Download className="w-3.5 h-3.5 text-blue-600" />
             Exportar CSV
           </button>
         </div>
@@ -235,25 +231,25 @@ export const ReportsView = React.memo(function ReportsView({
       {comparison && (
         <section aria-label="Comparativo entre períodos">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="font-display text-base font-semibold text-[#F1F5F9]">
+            <h2 className="font-display text-base font-semibold text-slate-900">
               Comparativo entre períodos
             </h2>
-            <span className="text-xs text-[#94A3B8]">
+            <span className="text-xs text-slate-500">
               {comparison.currentLabel} vs {comparison.previousLabel}
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Consumo */}
-            <div className="bg-[#12161F] border border-[#232A3B] rounded-xl p-4">
-              <div className="text-xs text-[#94A3B8]">Consumo médio</div>
-              <div className="font-mono text-xl font-bold text-[#38BDF8] tabular-nums mt-1.5">
+            <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+              <div className="text-xs text-slate-500">Consumo médio</div>
+              <div className="font-mono text-xl font-bold text-emerald-600 tabular-nums mt-1.5">
                 {comparison.currentAvgConsumption !== null
                   ? `${formatDecimal(comparison.currentAvgConsumption)} km/l`
                   : '—'}
               </div>
               <div className="flex items-center justify-between gap-2 mt-2 text-xs">
-                <span className="text-[#64748B] font-mono tabular-nums">
+                <span className="text-slate-500 font-mono tabular-nums">
                   Ant.:{' '}
                   {comparison.previousAvgConsumption !== null
                     ? `${formatDecimal(comparison.previousAvgConsumption)} km/l`
@@ -261,10 +257,10 @@ export const ReportsView = React.memo(function ReportsView({
                 </span>
                 {comparison.consumptionDeltaPct !== null && (
                   <span
-                    className={`inline-flex items-center gap-0.5 font-mono font-medium tabular-nums ${
+                    className={`inline-flex items-center gap-0.5 font-mono font-semibold tabular-nums ${
                       comparison.consumptionDeltaPct >= 0
-                        ? 'text-emerald-400'
-                        : 'text-amber-400'
+                        ? 'text-emerald-600'
+                        : 'text-amber-600'
                     }`}
                   >
                     {comparison.consumptionDeltaPct >= 0 ? (
@@ -280,21 +276,21 @@ export const ReportsView = React.memo(function ReportsView({
             </div>
 
             {/* Gasto total */}
-            <div className="bg-[#12161F] border border-[#232A3B] rounded-xl p-4">
-              <div className="text-xs text-[#94A3B8]">Gasto total</div>
-              <div className="font-mono text-xl font-bold text-[#F1F5F9] tabular-nums mt-1.5">
+            <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+              <div className="text-xs text-slate-500">Gasto total</div>
+              <div className="font-mono text-xl font-bold text-slate-900 tabular-nums mt-1.5">
                 {formatCurrency(comparison.currentTotalSpent)}
               </div>
               <div className="flex items-center justify-between gap-2 mt-2 text-xs">
-                <span className="text-[#64748B] font-mono tabular-nums">
+                <span className="text-slate-500 font-mono tabular-nums">
                   Ant.: {formatCurrency(comparison.previousTotalSpent)}
                 </span>
                 {comparison.spentDeltaPct !== null && (
                   <span
-                    className={`inline-flex items-center gap-0.5 font-mono font-medium tabular-nums ${
+                    className={`inline-flex items-center gap-0.5 font-mono font-semibold tabular-nums ${
                       comparison.spentDeltaPct <= 0
-                        ? 'text-emerald-400'
-                        : 'text-amber-400'
+                        ? 'text-emerald-600'
+                        : 'text-amber-600'
                     }`}
                   >
                     {comparison.spentDeltaPct > 0 ? (
@@ -312,17 +308,17 @@ export const ReportsView = React.memo(function ReportsView({
             </div>
 
             {/* Distância percorrida */}
-            <div className="bg-[#12161F] border border-[#232A3B] rounded-xl p-4">
-              <div className="text-xs text-[#94A3B8]">Distância percorrida</div>
-              <div className="font-mono text-xl font-bold text-[#F1F5F9] tabular-nums mt-1.5">
+            <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+              <div className="text-xs text-slate-500">Distância percorrida</div>
+              <div className="font-mono text-xl font-bold text-slate-900 tabular-nums mt-1.5">
                 {formatKm(comparison.currentDistanceKm)}
               </div>
               <div className="flex items-center justify-between gap-2 mt-2 text-xs">
-                <span className="text-[#64748B] font-mono tabular-nums">
+                <span className="text-slate-500 font-mono tabular-nums">
                   Ant.: {formatKm(comparison.previousDistanceKm)}
                 </span>
                 {comparison.distanceDeltaPct !== null && (
-                  <span className="inline-flex items-center gap-0.5 font-mono font-medium text-[#CBD5E1] tabular-nums">
+                  <span className="inline-flex items-center gap-0.5 font-mono font-semibold text-blue-600 tabular-nums">
                     {comparison.distanceDeltaPct > 0 ? '+' : ''}
                     {formatDecimal(comparison.distanceDeltaPct, 1)}%
                   </span>
@@ -331,15 +327,15 @@ export const ReportsView = React.memo(function ReportsView({
             </div>
 
             {/* Custo por km */}
-            <div className="bg-[#12161F] border border-[#232A3B] rounded-xl p-4">
-              <div className="text-xs text-[#94A3B8]">Custo médio por km</div>
-              <div className="font-mono text-xl font-bold text-[#F1F5F9] tabular-nums mt-1.5">
+            <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+              <div className="text-xs text-slate-500">Custo médio por km</div>
+              <div className="font-mono text-xl font-bold text-slate-900 tabular-nums mt-1.5">
                 {comparison.currentCostPerKm !== null
                   ? `${formatCurrency(comparison.currentCostPerKm)}/km`
                   : '—'}
               </div>
               <div className="flex items-center justify-between gap-2 mt-2 text-xs">
-                <span className="text-[#64748B] font-mono tabular-nums">
+                <span className="text-slate-500 font-mono tabular-nums">
                   Ant.:{' '}
                   {comparison.previousCostPerKm !== null
                     ? `${formatCurrency(comparison.previousCostPerKm)}/km`
@@ -351,7 +347,7 @@ export const ReportsView = React.memo(function ReportsView({
         </section>
       )}
 
-      {/* 4 Charts Grid */}
+      {/* 4 Charts Grid with Vivid Colors */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <TrendLineChart
           title="Evolução do consumo médio"
@@ -359,7 +355,7 @@ export const ReportsView = React.memo(function ReportsView({
           data={consumptionSeries}
           unit="km/l"
           valueFormatter={formatConsumption}
-          accentColor="#38BDF8"
+          accentColor="#10B981"
         />
 
         <ColumnBarChart
@@ -377,7 +373,7 @@ export const ReportsView = React.memo(function ReportsView({
           data={fuelPriceSeries}
           unit="R$/L"
           valueFormatter={formatPriceValue}
-          accentColor="#3B82F6"
+          accentColor="#F97316"
         />
 
         <ColumnBarChart
@@ -392,12 +388,12 @@ export const ReportsView = React.memo(function ReportsView({
 
       {/* Fuel Type Breakdown */}
       {fuelComparison.length > 0 && (
-        <section className="bg-[#12161F] border border-[#232A3B] rounded-xl overflow-hidden">
-          <div className="px-5 py-4 border-b border-[#232A3B]">
-            <h2 className="font-display text-base font-semibold text-[#F1F5F9]">
+        <section className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <div className="px-5 py-4 border-b border-slate-200">
+            <h2 className="font-display text-base font-semibold text-slate-900">
               Desempenho por tipo de combustível
             </h2>
-            <p className="text-xs text-[#94A3B8] mt-0.5">
+            <p className="text-xs text-slate-500 mt-0.5">
               Consolidado do período selecionado para comparar eficiência e
               custo por quilômetro.
             </p>
@@ -405,7 +401,7 @@ export const ReportsView = React.memo(function ReportsView({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#232A3B] bg-[#0E1118] text-xs font-medium text-[#94A3B8]">
+                <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
                   <th className="py-3 px-5">Combustível</th>
                   <th className="py-3 px-4 text-right">Abastecimentos</th>
                   <th className="py-3 px-4 text-right">Litros</th>
@@ -415,7 +411,7 @@ export const ReportsView = React.memo(function ReportsView({
                   <th className="py-3 px-5 text-right">Custo/km</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#1D2332] text-sm">
+              <tbody className="divide-y divide-slate-100 text-sm">
                 {fuelComparison.map((row) => (
                   <FuelComparisonRow key={row.fuelType} row={row} />
                 ))}

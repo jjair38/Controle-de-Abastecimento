@@ -51,42 +51,42 @@ const HistoryTableRow = React.memo(function HistoryTableRow({
   );
 
   return (
-    <tr className="hover:bg-[#161B26] transition-colors">
-      <td className="py-3 px-4 font-mono text-xs text-[#F1F5F9] tabular-nums whitespace-nowrap">
+    <tr className="hover:bg-slate-50/80 transition-colors">
+      <td className="py-3 px-4 font-mono text-xs text-slate-900 tabular-nums whitespace-nowrap">
         {formatDateBR(item.date)}
       </td>
       <td className="py-3 px-4 max-w-[220px]">
-        <div className="text-sm font-medium text-[#F1F5F9] truncate">
+        <div className="text-sm font-medium text-slate-900 truncate">
           {item.station || 'Posto não informado'}
         </div>
-        <div className="text-xs text-[#94A3B8] truncate">
+        <div className="text-xs text-slate-500 truncate">
           {item.fuelType}
           {!item.fullTank && ' · Parcial'}
           {item.notes ? ` · ${item.notes}` : ''}
         </div>
       </td>
-      <td className="py-3 px-4 text-right font-mono text-xs text-[#F1F5F9] tabular-nums whitespace-nowrap">
+      <td className="py-3 px-4 text-right font-mono text-xs text-slate-900 tabular-nums whitespace-nowrap">
         {formatKm(item.odometerKm)}
       </td>
-      <td className="py-3 px-4 text-right font-mono text-xs text-[#CBD5E1] tabular-nums whitespace-nowrap">
+      <td className="py-3 px-4 text-right font-mono text-xs text-slate-600 tabular-nums whitespace-nowrap">
         {item.distanceKm !== null ? formatKm(item.distanceKm) : '—'}
       </td>
-      <td className="py-3 px-4 text-right font-mono text-xs text-[#F1F5F9] tabular-nums whitespace-nowrap">
+      <td className="py-3 px-4 text-right font-mono text-xs text-slate-900 tabular-nums whitespace-nowrap">
         {formatDecimal(item.liters)} L
       </td>
-      <td className="py-3 px-4 text-right font-mono text-xs text-[#CBD5E1] tabular-nums whitespace-nowrap">
+      <td className="py-3 px-4 text-right font-mono text-xs text-slate-600 tabular-nums whitespace-nowrap">
         {formatCurrency(item.pricePerLiter)}
       </td>
-      <td className="py-3 px-4 text-right font-mono text-sm font-semibold text-[#F1F5F9] tabular-nums whitespace-nowrap">
+      <td className="py-3 px-4 text-right font-mono text-sm font-semibold text-slate-900 tabular-nums whitespace-nowrap">
         {formatCurrency(item.totalPaid)}
       </td>
       <td className="py-3 px-4 text-right font-mono text-xs tabular-nums whitespace-nowrap">
         {item.isFirstRecord ? (
-          <span className="text-[#64748B]">1º registro</span>
+          <span className="text-slate-400">1º registro</span>
         ) : item.consumptionKmPerL !== null ? (
           <span
             className={`inline-flex items-center gap-1 font-semibold ${
-              item.isEstimated ? 'text-amber-300' : 'text-[#38BDF8]'
+              item.isEstimated ? 'text-amber-600' : 'text-emerald-600'
             }`}
             title={
               item.isEstimated
@@ -95,7 +95,7 @@ const HistoryTableRow = React.memo(function HistoryTableRow({
             }
           >
             {item.isEstimated && (
-              <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
+              <AlertTriangle className="w-3.5 h-3.5 text-amber-500" />
             )}
             {formatDecimal(item.consumptionKmPerL)} km/l
             {item.isEstimated ? ' (est.)' : ''}
@@ -104,7 +104,7 @@ const HistoryTableRow = React.memo(function HistoryTableRow({
           '—'
         )}
       </td>
-      <td className="py-3 px-4 text-right font-mono text-xs text-[#CBD5E1] tabular-nums whitespace-nowrap">
+      <td className="py-3 px-4 text-right font-mono text-xs text-slate-600 tabular-nums whitespace-nowrap">
         {item.costPerKm !== null ? `${formatCurrency(item.costPerKm)}/km` : '—'}
       </td>
       <td className="py-3 px-4 text-right whitespace-nowrap">
@@ -112,7 +112,7 @@ const HistoryTableRow = React.memo(function HistoryTableRow({
           <button
             type="button"
             onClick={handleEdit}
-            className="p-2 rounded-lg text-[#94A3B8] hover:text-white hover:bg-[#232A3B] transition-colors"
+            className="p-2 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors"
             aria-label={`Editar abastecimento de ${formatDateBR(item.date)}`}
           >
             <Edit2 className="w-4 h-4" />
@@ -120,7 +120,7 @@ const HistoryTableRow = React.memo(function HistoryTableRow({
           <button
             type="button"
             onClick={handleDelete}
-            className="p-2 rounded-lg text-[#94A3B8] hover:text-red-400 hover:bg-red-500/10 transition-colors"
+            className="p-2 rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors"
             aria-label={`Excluir abastecimento de ${formatDateBR(item.date)}`}
           >
             <Trash2 className="w-4 h-4" />
@@ -143,48 +143,48 @@ const HistoryMobileCard = React.memo(function HistoryMobileCard({
   );
 
   return (
-    <div className="bg-[#12161F] border border-[#232A3B] rounded-xl p-4 space-y-3">
+    <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <div className="text-sm font-semibold text-[#F1F5F9] truncate">
+          <div className="text-sm font-semibold text-slate-900 truncate">
             {item.station || 'Posto não informado'}
           </div>
-          <div className="text-xs text-[#94A3B8] mt-0.5 font-mono tabular-nums">
+          <div className="text-xs text-slate-500 mt-0.5 font-mono tabular-nums">
             {formatDateBR(item.date)} · {item.fuelType}
             {!item.fullTank ? ' · Parcial' : ''}
           </div>
         </div>
         <div className="text-right shrink-0">
-          <div className="font-mono text-base font-bold text-[#F1F5F9] tabular-nums">
+          <div className="font-mono text-base font-bold text-slate-900 tabular-nums">
             {formatCurrency(item.totalPaid)}
           </div>
-          <div className="font-mono text-xs text-[#94A3B8] tabular-nums">
+          <div className="font-mono text-xs text-slate-500 tabular-nums">
             {formatDecimal(item.liters)} L · {formatCurrency(item.pricePerLiter)}
             /L
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-[#1E2534] text-xs">
+      <div className="grid grid-cols-2 gap-2.5 pt-2.5 border-t border-slate-100 text-xs">
         <div>
-          <span className="text-[#64748B] block">Quilometragem</span>
-          <span className="font-mono text-[#F1F5F9] tabular-nums">
+          <span className="text-slate-500 block">Quilometragem</span>
+          <span className="font-mono font-medium text-slate-900 tabular-nums">
             {formatKm(item.odometerKm)}
           </span>
         </div>
         <div>
-          <span className="text-[#64748B] block">Distância</span>
-          <span className="font-mono text-[#F1F5F9] tabular-nums">
+          <span className="text-slate-500 block">Distância</span>
+          <span className="font-mono font-medium text-slate-900 tabular-nums">
             {item.distanceKm !== null
               ? formatKm(item.distanceKm)
               : '1º registro'}
           </span>
         </div>
         <div>
-          <span className="text-[#64748B] block">Consumo médio</span>
+          <span className="text-slate-500 block">Consumo médio</span>
           <span
             className={`font-mono font-semibold tabular-nums ${
-              item.isEstimated ? 'text-amber-300' : 'text-[#38BDF8]'
+              item.isEstimated ? 'text-amber-600' : 'text-emerald-600'
             }`}
           >
             {item.consumptionKmPerL !== null
@@ -193,8 +193,8 @@ const HistoryMobileCard = React.memo(function HistoryMobileCard({
           </span>
         </div>
         <div>
-          <span className="text-[#64748B] block">Custo por km</span>
-          <span className="font-mono text-[#F1F5F9] tabular-nums">
+          <span className="text-slate-500 block">Custo por km</span>
+          <span className="font-mono font-medium text-slate-900 tabular-nums">
             {item.costPerKm !== null
               ? `${formatCurrency(item.costPerKm)}/km`
               : '—'}
@@ -202,13 +202,13 @@ const HistoryMobileCard = React.memo(function HistoryMobileCard({
         </div>
       </div>
 
-      {item.notes && <p className="text-xs text-[#94A3B8] pt-1">{item.notes}</p>}
+      {item.notes && <p className="text-xs text-slate-600 pt-1">{item.notes}</p>}
 
-      <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#1E2534]">
+      <div className="flex items-center justify-end gap-2 pt-2.5 border-t border-slate-100">
         <button
           type="button"
           onClick={handleEdit}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-[#CBD5E1] bg-[#0B0D12] border border-[#232A3B] hover:border-[#3B82F6] transition-colors"
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 hover:border-blue-500 hover:text-blue-600 transition-colors"
         >
           <Edit2 className="w-3.5 h-3.5" />
           Editar
@@ -216,7 +216,7 @@ const HistoryMobileCard = React.memo(function HistoryMobileCard({
         <button
           type="button"
           onClick={handleDelete}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-red-400 bg-[#0B0D12] border border-[#232A3B] hover:border-red-500/40 transition-colors"
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-red-600 bg-red-50/60 border border-red-200 hover:bg-red-50 transition-colors"
         >
           <Trash2 className="w-3.5 h-3.5" />
           Excluir
@@ -250,7 +250,8 @@ export const HistoryView = React.memo(function HistoryView({
         if (tankFilter === 'FULL' && !r.fullTank) return false;
         if (tankFilter === 'PARTIAL' && r.fullTank) return false;
         if (q) {
-          const hay = `${r.station || ''} ${r.notes || ''} ${formatDateBR(r.date)} ${r.fuelType}`.toLowerCase();
+          const hay =
+            `${r.station || ''} ${r.notes || ''} ${formatDateBR(r.date)} ${r.fuelType}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -275,8 +276,8 @@ export const HistoryView = React.memo(function HistoryView({
 
   if (!vehicle) {
     return (
-      <div className="bg-[#12161F] border border-[#232A3B] rounded-xl p-8 text-center">
-        <p className="text-sm text-[#94A3B8]">
+      <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center">
+        <p className="text-sm text-slate-600">
           Cadastre ou selecione um veículo para visualizar o histórico de
           abastecimentos.
         </p>
@@ -289,10 +290,10 @@ export const HistoryView = React.memo(function HistoryView({
       {/* Header & Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-bold text-[#F1F5F9]">
+          <h1 className="font-display text-2xl font-bold text-slate-900">
             Histórico de abastecimentos
           </h1>
-          <p className="text-xs text-[#94A3B8] mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             {vehicle.brand} {vehicle.name} ·{' '}
             <span className="font-mono tabular-nums">
               {computed.length}{' '}
@@ -306,15 +307,15 @@ export const HistoryView = React.memo(function HistoryView({
             type="button"
             disabled={computed.length === 0}
             onClick={handleExportCSV}
-            className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-[#12161F] border border-[#232A3B] hover:border-[#3B82F6] text-sm font-medium text-[#F1F5F9] disabled:opacity-40 disabled:pointer-events-none transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-white border border-slate-200 hover:border-blue-500 text-sm font-medium text-slate-700 disabled:opacity-40 disabled:pointer-events-none transition-colors whitespace-nowrap shrink-0"
           >
-            <Download className="w-4 h-4 text-[#38BDF8]" />
+            <Download className="w-4 h-4 text-blue-600" />
             Exportar CSV
           </button>
           <button
             type="button"
             onClick={onAddRefueling}
-            className="inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-sm font-semibold text-white transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-sm font-semibold text-white transition-colors whitespace-nowrap shrink-0"
           >
             <Plus className="w-4 h-4" />
             Novo abastecimento
@@ -323,15 +324,15 @@ export const HistoryView = React.memo(function HistoryView({
       </div>
 
       {/* Filters */}
-      <div className="bg-[#12161F] border border-[#232A3B] rounded-xl p-4 flex flex-col lg:flex-row lg:items-center gap-3">
+      <div className="bg-slate-50/70 border border-slate-200 rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center gap-3">
         <div className="relative flex-1 min-w-0">
-          <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Buscar por posto, data ou observação..."
-            className="w-full h-10 pl-10 pr-3.5 rounded-lg bg-[#0B0D12] border border-[#232A3B] text-sm text-[#F1F5F9] placeholder-[#64748B] focus:outline-none focus:border-[#3B82F6]"
+            className="w-full h-10 pl-10 pr-3.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600"
           />
         </div>
 
@@ -340,7 +341,7 @@ export const HistoryView = React.memo(function HistoryView({
             aria-label="Filtrar por combustível"
             value={fuelFilter}
             onChange={(e) => setFuelFilter(e.target.value as 'ALL' | FuelType)}
-            className="h-10 px-3 rounded-lg bg-[#0B0D12] border border-[#232A3B] text-sm text-[#F1F5F9] focus:outline-none focus:border-[#3B82F6]"
+            className="h-10 px-3 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-blue-600"
           >
             <option value="ALL">Todos combustíveis</option>
             <option value="Gasolina">Gasolina</option>
@@ -349,16 +350,16 @@ export const HistoryView = React.memo(function HistoryView({
             <option value="GNV">GNV</option>
           </select>
 
-          <div className="flex items-center gap-1 p-1 bg-[#0B0D12] border border-[#232A3B] rounded-lg">
+          <div className="flex items-center gap-1 p-1 bg-white border border-slate-200 rounded-xl">
             {TANK_FILTER_OPTIONS.map((opt) => (
               <button
                 key={opt.id}
                 type="button"
                 onClick={() => setTankFilter(opt.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                   tankFilter === opt.id
-                    ? 'bg-[#2563EB] text-white'
-                    : 'text-[#94A3B8] hover:text-white'
+                    ? 'bg-blue-600 text-white'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 {opt.label}
@@ -370,8 +371,8 @@ export const HistoryView = React.memo(function HistoryView({
 
       {/* Empty State */}
       {filtered.length === 0 ? (
-        <div className="bg-[#12161F] border border-[#232A3B] rounded-xl p-10 text-center">
-          <p className="text-sm text-[#94A3B8]">
+        <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center">
+          <p className="text-sm text-slate-600">
             {computed.length === 0
               ? 'Nenhum abastecimento registrado para este veículo.'
               : 'Nenhum registro corresponde aos filtros aplicados.'}
@@ -380,7 +381,7 @@ export const HistoryView = React.memo(function HistoryView({
             <button
               type="button"
               onClick={onAddRefueling}
-              className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-sm font-semibold text-white transition-colors"
+              className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-sm font-semibold text-white transition-colors"
             >
               <Plus className="w-4 h-4" />
               Registrar primeiro abastecimento
@@ -390,11 +391,11 @@ export const HistoryView = React.memo(function HistoryView({
       ) : (
         <>
           {/* Desktop Table */}
-          <div className="hidden md:block bg-[#12161F] border border-[#232A3B] rounded-xl overflow-hidden">
+          <div className="hidden md:block bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#232A3B] bg-[#0E1118] text-xs font-medium text-[#94A3B8]">
+                  <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
                     <th className="py-3 px-4">Data</th>
                     <th className="py-3 px-4">Posto / Combustível</th>
                     <th className="py-3 px-4 text-right">Quilometragem</th>
@@ -407,7 +408,7 @@ export const HistoryView = React.memo(function HistoryView({
                     <th className="py-3 px-4 text-right">Ações</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#1D2332] text-sm">
+                <tbody className="divide-y divide-slate-100 text-sm">
                   {filtered.map((item) => (
                     <HistoryTableRow
                       key={item.id}

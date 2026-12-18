@@ -281,19 +281,19 @@ function MaintenanceModalForm({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="maintenance-modal-title"
     >
-      <div className="w-full max-w-xl bg-[#12161F] border border-[#232A3B] rounded-2xl shadow-2xl overflow-hidden my-auto">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#232A3B]">
+      <div className="w-full max-w-xl bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden my-auto">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
           <div className="min-w-0">
             <h2
               id="maintenance-modal-title"
-              className="font-display text-lg font-semibold text-[#F1F5F9] flex items-center gap-2"
+              className="font-display text-lg font-semibold text-slate-900 flex items-center gap-2"
             >
-              <Wrench className="w-4 h-4 text-[#38BDF8] shrink-0" />
+              <Wrench className="w-4 h-4 text-blue-600 shrink-0" />
               <span>
                 {isRenewMode
                   ? 'Registrar troca / execução'
@@ -302,9 +302,9 @@ function MaintenanceModalForm({
                     : 'Nova manutenção preventiva'}
               </span>
             </h2>
-            <p className="text-xs text-[#94A3B8] mt-0.5 truncate">
+            <p className="text-xs text-slate-500 mt-0.5 truncate">
               {vehicle.brand} {vehicle.name} · Odômetro atual:{' '}
-              <span className="font-mono tabular-nums text-[#CBD5E1]">
+              <span className="font-mono tabular-nums text-slate-700 font-medium">
                 {formatKm(effectiveOdometerKm)}
               </span>
             </p>
@@ -312,7 +312,7 @@ function MaintenanceModalForm({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-lg text-[#94A3B8] hover:text-white hover:bg-[#1B2130] transition-colors shrink-0"
+            className="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors shrink-0"
             aria-label="Fechar janela"
           >
             <X className="w-5 h-5" />
@@ -321,14 +321,14 @@ function MaintenanceModalForm({
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {error && (
-            <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/30 text-sm text-red-300">
+            <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-sm text-red-700">
               {error}
             </div>
           )}
 
           {!editingItem && (
             <div>
-              <span className="block text-xs font-medium text-[#94A3B8] mb-2">
+              <span className="block text-xs font-medium text-slate-600 mb-2">
                 Modelos rápidos (clique para preencher)
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -337,10 +337,10 @@ function MaintenanceModalForm({
                     key={preset.title}
                     type="button"
                     onClick={() => applyPreset(preset)}
-                    className={`px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                    className={`px-2.5 py-1.5 rounded-xl border text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                       title === preset.title
-                        ? 'bg-[#2563EB]/20 border-[#2563EB] text-[#38BDF8]'
-                        : 'bg-[#0B0D12] border-[#232A3B] text-[#CBD5E1] hover:border-[#3B82F6]'
+                        ? 'bg-blue-50 border-blue-500 text-blue-700 font-semibold'
+                        : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-blue-400'
                     }`}
                   >
                     {preset.title} ({preset.intervalKm / 1000}k)
@@ -352,7 +352,7 @@ function MaintenanceModalForm({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+              <label className="block text-xs font-medium text-slate-600 mb-1.5">
                 Item de manutenção *
               </label>
               <input
@@ -361,13 +361,13 @@ function MaintenanceModalForm({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Ex: Troca de óleo do motor"
-                className="w-full h-11 px-3.5 rounded-lg bg-[#0B0D12] border border-[#232A3B] text-sm text-[#F1F5F9] placeholder-[#64748B] focus:outline-none focus:border-[#3B82F6]"
+                className="w-full h-11 px-3.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+              <label className="block text-xs font-medium text-slate-600 mb-1.5">
                 Categoria *
               </label>
               <select
@@ -375,7 +375,7 @@ function MaintenanceModalForm({
                 onChange={(e) =>
                   setCategory(e.target.value as MaintenanceCategory)
                 }
-                className="w-full h-11 px-3.5 rounded-lg bg-[#0B0D12] border border-[#232A3B] text-sm text-[#F1F5F9] focus:outline-none focus:border-[#3B82F6]"
+                className="w-full h-11 px-3.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-blue-600"
               >
                 {CATEGORY_OPTIONS.map((cat) => (
                   <option key={cat} value={cat}>
@@ -388,7 +388,7 @@ function MaintenanceModalForm({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+              <label className="block text-xs font-medium text-slate-600 mb-1.5">
                 KM da última troca / realização *
               </label>
               <input
@@ -399,13 +399,13 @@ function MaintenanceModalForm({
                 value={lastDoneKm}
                 onChange={(e) => setLastDoneKm(e.target.value)}
                 placeholder={`Ex: ${effectiveOdometerKm}`}
-                className="w-full h-11 px-3.5 rounded-lg bg-[#0B0D12] border border-[#232A3B] text-sm text-[#F1F5F9] font-mono tabular-nums placeholder-[#64748B] focus:outline-none focus:border-[#3B82F6]"
+                className="w-full h-11 px-3.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 font-mono tabular-nums placeholder-slate-400 focus:outline-none focus:border-blue-600"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+              <label className="block text-xs font-medium text-slate-600 mb-1.5">
                 Trocar a cada quantos KM *
               </label>
               <input
@@ -416,7 +416,7 @@ function MaintenanceModalForm({
                 value={intervalKm}
                 onChange={(e) => setIntervalKm(e.target.value)}
                 placeholder="Ex: 10000"
-                className="w-full h-11 px-3.5 rounded-lg bg-[#0B0D12] border border-[#232A3B] text-sm text-[#F1F5F9] font-mono tabular-nums placeholder-[#64748B] focus:outline-none focus:border-[#3B82F6]"
+                className="w-full h-11 px-3.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 font-mono tabular-nums placeholder-slate-400 focus:outline-none focus:border-blue-600"
                 required
               />
             </div>
@@ -424,19 +424,19 @@ function MaintenanceModalForm({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+              <label className="block text-xs font-medium text-slate-600 mb-1.5">
                 Data da troca — opcional
               </label>
               <input
                 type="date"
                 value={lastDoneDate}
                 onChange={(e) => setLastDoneDate(e.target.value)}
-                className="w-full h-11 px-3 rounded-lg bg-[#0B0D12] border border-[#232A3B] text-sm text-[#F1F5F9] font-mono tabular-nums focus:outline-none focus:border-[#3B82F6]"
+                className="w-full h-11 px-3 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 font-mono tabular-nums focus:outline-none focus:border-blue-600"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+              <label className="block text-xs font-medium text-slate-600 mb-1.5">
                 Prazo (meses) — opcional
               </label>
               <input
@@ -447,12 +447,12 @@ function MaintenanceModalForm({
                 value={intervalMonths}
                 onChange={(e) => setIntervalMonths(e.target.value)}
                 placeholder="Ex: 12"
-                className="w-full h-11 px-3 rounded-lg bg-[#0B0D12] border border-[#232A3B] text-sm text-[#F1F5F9] font-mono tabular-nums placeholder-[#64748B] focus:outline-none focus:border-[#3B82F6]"
+                className="w-full h-11 px-3 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 font-mono tabular-nums placeholder-slate-400 focus:outline-none focus:border-blue-600"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+              <label className="block text-xs font-medium text-slate-600 mb-1.5">
                 Valor (R$) — opcional
               </label>
               <input
@@ -463,13 +463,13 @@ function MaintenanceModalForm({
                 value={cost}
                 onChange={(e) => setCost(e.target.value)}
                 placeholder="Ex: 320.00"
-                className="w-full h-11 px-3 rounded-lg bg-[#0B0D12] border border-[#232A3B] text-sm text-[#F1F5F9] font-mono tabular-nums placeholder-[#64748B] focus:outline-none focus:border-[#3B82F6]"
+                className="w-full h-11 px-3 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 font-mono tabular-nums placeholder-slate-400 focus:outline-none focus:border-blue-600"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#94A3B8] mb-1.5">
+            <label className="block text-xs font-medium text-slate-600 mb-1.5">
               Observações / oficina / especificação — opcional
             </label>
             <input
@@ -478,33 +478,33 @@ function MaintenanceModalForm({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Ex: Óleo 5W30 sintético, oficina Silva"
-              className="w-full h-11 px-3.5 rounded-lg bg-[#0B0D12] border border-[#232A3B] text-sm text-[#F1F5F9] placeholder-[#64748B] focus:outline-none focus:border-[#3B82F6]"
+              className="w-full h-11 px-3.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600"
             />
           </div>
 
           {preview && (
-            <div className="grid grid-cols-3 gap-3 p-3.5 rounded-xl bg-[#161B26] border border-[#232A3B]">
+            <div className="grid grid-cols-3 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
               <div>
-                <div className="text-xs text-[#94A3B8]">Odômetro atual</div>
-                <div className="font-mono text-sm font-semibold text-[#F1F5F9] tabular-nums mt-0.5">
+                <div className="text-xs text-slate-500">Odômetro atual</div>
+                <div className="font-mono text-sm font-semibold text-slate-900 tabular-nums mt-0.5">
                   {formatKm(effectiveOdometerKm)}
                 </div>
               </div>
               <div>
-                <div className="text-xs text-[#94A3B8]">Próxima troca</div>
-                <div className="font-mono text-sm font-semibold text-[#38BDF8] tabular-nums mt-0.5">
+                <div className="text-xs text-slate-500">Próxima troca</div>
+                <div className="font-mono text-sm font-semibold text-blue-600 tabular-nums mt-0.5">
                   {formatKm(preview.nextDueKm)}
                 </div>
               </div>
               <div>
-                <div className="text-xs text-[#94A3B8]">Saldo restante</div>
+                <div className="text-xs text-slate-500">Saldo restante</div>
                 <div
                   className={`font-mono text-sm font-semibold tabular-nums mt-0.5 ${
                     preview.remaining <= 0
-                      ? 'text-red-400'
+                      ? 'text-red-600'
                       : preview.remaining <= 1000
-                        ? 'text-amber-300'
-                        : 'text-emerald-400'
+                        ? 'text-amber-600'
+                        : 'text-emerald-600'
                   }`}
                 >
                   {preview.remaining <= 0
@@ -519,13 +519,13 @@ function MaintenanceModalForm({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-lg text-sm font-medium text-[#94A3B8] hover:text-white hover:bg-[#1B2130] transition-colors whitespace-nowrap shrink-0"
+              className="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap shrink-0"
             >
               Cancelar
             </button>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors whitespace-nowrap shrink-0"
+              className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors whitespace-nowrap shrink-0"
             >
               {isRenewMode
                 ? 'Confirmar troca'

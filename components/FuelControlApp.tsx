@@ -102,8 +102,8 @@ function FuelControlAuthGate() {
 
   if (!authReady) {
     return (
-      <div className="min-h-screen bg-[#0B0D12] text-[#F1F5F9] flex flex-col">
-        <header className="sticky top-0 z-30 bg-[#0B0D12]/95 border-b border-[#1E2534]">
+      <div className="min-h-screen bg-white text-slate-900 flex flex-col">
+        <header className="sticky top-0 z-30 bg-white/95 border-b border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
             <div className="flex items-center gap-3 min-w-0">
               <Image
@@ -112,9 +112,9 @@ function FuelControlAuthGate() {
                 width={36}
                 height={36}
                 referrerPolicy="no-referrer"
-                className="w-9 h-9 rounded-lg object-cover border border-[#232A3B] shrink-0"
+                className="w-9 h-9 rounded-lg object-cover border border-slate-200 shrink-0"
               />
-              <span className="font-display text-base sm:text-lg font-bold tracking-tight text-[#F1F5F9] whitespace-nowrap shrink-0">
+              <span className="font-display text-base sm:text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0">
                 Controle de Abastecimento - Jair
               </span>
             </div>
@@ -122,12 +122,12 @@ function FuelControlAuthGate() {
         </header>
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="space-y-4">
-            <div className="h-24 rounded-xl bg-[#12161F] border border-[#232A3B]" />
+            <div className="h-24 rounded-2xl bg-slate-100 border border-slate-200" />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {Array.from({ length: 6 }).map((_, idx) => (
                 <div
                   key={idx}
-                  className="h-32 rounded-xl bg-[#12161F] border border-[#232A3B]"
+                  className="h-32 rounded-2xl bg-slate-100 border border-slate-200"
                 />
               ))}
             </div>
@@ -707,9 +707,9 @@ function FuelControlCloudWorkspace({ user }: { user: User }) {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0B0D12] text-[#F1F5F9] flex flex-col">
+    <div className="min-h-screen bg-white text-slate-900 flex flex-col">
       {/* Top Bar (Strict 3-zone contract) */}
-      <header className="sticky top-0 z-30 bg-[#0B0D12]/95 border-b border-[#1E2534]">
+      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
           <button
             type="button"
@@ -722,9 +722,9 @@ function FuelControlCloudWorkspace({ user }: { user: User }) {
               width={36}
               height={36}
               referrerPolicy="no-referrer"
-              className="w-9 h-9 rounded-lg object-cover border border-[#232A3B] shrink-0"
+              className="w-9 h-9 rounded-lg object-cover border border-slate-200 shrink-0"
             />
-            <span className="font-display text-base sm:text-lg font-bold tracking-tight text-[#F1F5F9] whitespace-nowrap truncate max-w-[175px] sm:max-w-none">
+            <span className="font-display text-base sm:text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap truncate max-w-[175px] sm:max-w-none">
               Controle de Abastecimento - Jair
             </span>
           </button>
@@ -742,18 +742,18 @@ function FuelControlCloudWorkspace({ user }: { user: User }) {
                   onClick={() => setActiveTab(item.id)}
                   className={`relative py-5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
                     isActive
-                      ? 'text-[#F1F5F9]'
-                      : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+                      ? 'text-blue-600 font-semibold'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   <span>{item.label}</span>
                   {item.id === 'maintenance' && attentionMaintenanceCount > 0 && (
-                    <span className="ml-1.5 font-mono text-xs text-amber-400 tabular-nums">
+                    <span className="ml-1.5 font-mono text-xs font-bold text-amber-600 tabular-nums">
                       ({attentionMaintenanceCount})
                     </span>
                   )}
                   {isActive && (
-                    <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[#3B82F6] rounded-full" />
+                    <span className="absolute inset-x-0 bottom-0 h-0.5 bg-blue-600 rounded-full" />
                   )}
                 </button>
               );
@@ -764,7 +764,7 @@ function FuelControlCloudWorkspace({ user }: { user: User }) {
             <button
               type="button"
               onClick={openAddRefueling}
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-xs sm:text-sm font-semibold text-white transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-xs sm:text-sm font-semibold text-white transition-colors whitespace-nowrap shrink-0"
             >
               <Plus className="w-4 h-4" />
               <span>{activeVehicle ? 'Abastecer' : 'Novo veículo'}</span>
@@ -776,11 +776,11 @@ function FuelControlCloudWorkspace({ user }: { user: User }) {
       {/* Main Content */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 md:pb-12 space-y-5">
         {/* Account Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#94A3B8] px-1">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 px-1">
           <div className="flex items-center gap-2 min-w-0 truncate">
             <span className="truncate">
               Conta Google:{' '}
-              <strong className="font-medium text-[#CBD5E1]">
+              <strong className="font-medium text-slate-700">
                 {user.email || user.displayName}
               </strong>
             </span>
@@ -788,7 +788,7 @@ function FuelControlCloudWorkspace({ user }: { user: User }) {
           <button
             type="button"
             onClick={handleSignOut}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#94A3B8] hover:text-white transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-900 transition-colors whitespace-nowrap shrink-0"
           >
             <LogOut className="w-3.5 h-3.5" />
             Sair
@@ -796,12 +796,12 @@ function FuelControlCloudWorkspace({ user }: { user: User }) {
         </div>
 
         {opError && (
-          <div className="bg-red-500/10 border border-red-500/35 rounded-xl p-3.5 flex items-center justify-between gap-3 text-xs text-red-200">
+          <div className="bg-red-50 border border-red-200 rounded-xl p-3.5 flex items-center justify-between gap-3 text-xs text-red-700">
             <span className="break-words">{opError}</span>
             <button
               type="button"
               onClick={() => setOpError(null)}
-              className="px-2.5 py-1 rounded-md bg-red-500/20 hover:bg-red-500/30 text-white shrink-0"
+              className="px-2.5 py-1 rounded-md bg-red-100 hover:bg-red-200 text-red-800 font-medium shrink-0"
             >
               Fechar
             </button>
@@ -813,14 +813,14 @@ function FuelControlCloudWorkspace({ user }: { user: User }) {
           vehicles.length === 0 &&
           localLegacyData &&
           !localLegacyDismissed && (
-            <div className="bg-[#12161F] border border-[#2563EB]/40 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <div className="text-xs text-[#CBD5E1]">
+            <div className="bg-blue-50/70 border border-blue-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div className="text-xs text-slate-700">
                 Encontramos{' '}
-                <strong className="text-white">
+                <strong className="text-slate-900">
                   {localLegacyData.vehicles.length} veículo(s)
                 </strong>{' '}
                 e{' '}
-                <strong className="text-white">
+                <strong className="text-slate-900">
                   {localLegacyData.refuelings.length} abastecimento(s)
                 </strong>{' '}
                 salvos neste navegador anteriormente. Deseja salvar na sua conta
@@ -830,7 +830,7 @@ function FuelControlCloudWorkspace({ user }: { user: User }) {
                 <button
                   type="button"
                   onClick={() => setLocalLegacyDismissed(true)}
-                  className="px-3 py-1.5 rounded-lg text-xs text-[#94A3B8] hover:text-white"
+                  className="px-3 py-1.5 rounded-lg text-xs text-slate-600 hover:text-slate-900"
                 >
                   Ignorar
                 </button>
@@ -838,7 +838,7 @@ function FuelControlCloudWorkspace({ user }: { user: User }) {
                   type="button"
                   disabled={migratingLocal}
                   onClick={handleMigrateLocal}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-xs font-semibold text-white disabled:opacity-60 whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-xs font-semibold text-white disabled:opacity-60 whitespace-nowrap"
                 >
                   <Upload className="w-3.5 h-3.5" />
                   {migratingLocal ? 'Importando...' : 'Importar para a nuvem'}
@@ -849,12 +849,12 @@ function FuelControlCloudWorkspace({ user }: { user: User }) {
 
         {!dataReady ? (
           <div className="space-y-4">
-            <div className="h-24 rounded-xl bg-[#12161F] border border-[#232A3B]" />
+            <div className="h-24 rounded-2xl bg-slate-100 border border-slate-200" />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {Array.from({ length: 6 }).map((_, idx) => (
                 <div
                   key={idx}
-                  className="h-32 rounded-xl bg-[#12161F] border border-[#232A3B]"
+                  className="h-32 rounded-2xl bg-slate-100 border border-slate-200"
                 />
               ))}
             </div>
@@ -929,7 +929,7 @@ function FuelControlCloudWorkspace({ user }: { user: User }) {
 
       {/* Mobile Bottom Navigation */}
       <nav
-        className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#0B0D12]/95 border-t border-[#1E2534] h-14 px-1 flex items-center justify-around"
+        className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-sm border-t border-slate-200 h-14 px-1 flex items-center justify-around"
         aria-label="Navegação móvel"
       >
         {NAV_ITEMS.map((item) => {
@@ -941,7 +941,7 @@ function FuelControlCloudWorkspace({ user }: { user: User }) {
               type="button"
               onClick={() => setActiveTab(item.id)}
               className={`flex flex-col items-center justify-center gap-0.5 px-1.5 py-1 rounded-lg text-[11px] font-medium transition-colors whitespace-nowrap shrink-0 ${
-                isActive ? 'text-[#38BDF8]' : 'text-[#94A3B8]'
+                isActive ? 'text-blue-600 font-semibold' : 'text-slate-500'
               }`}
             >
               <Icon className="w-4 h-4" />
